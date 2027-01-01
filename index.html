@@ -1,0 +1,1927 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#eaf4ff">
+<meta name="description" content="PetriBio Lab 5.0 — CSS 3D virtual pet, Biology learning and social gameplay.">
+<meta name="color-scheme" content="light">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./icons/app-icon.svg" type="image/svg+xml">
+<title>PetriBio Lab 5.0 — CSS 3D Edition</title>
+<style>
+:root{--ink:#163d70;--ink-soft:#55749d;--blue:#4e96e4;--blue-2:#78b8f4;--lav:#a99aec;--mint:#75cfac;--line:#dbe9fa;--paper:rgba(255,255,255,.88);--shadow:0 14px 38px rgba(55,103,158,.12);--soft-shadow:0 7px 20px rgba(55,103,158,.1);--radius:24px;font-family:Nunito,"Segoe UI",system-ui,sans-serif;color:var(--ink);font-synthesis:none;text-rendering:optimizeLegibility}*{box-sizing:border-box}html,body{margin:0;min-width:320px;min-height:100%;background:#dcecff}body{background:radial-gradient(ellipse at 65% 4%,rgba(255,255,255,.68),transparent 45%),linear-gradient(130deg,#d8edff 0%,#eaf4ff 43%,#dce7ff 100%);overflow-x:hidden}button,input,select{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid rgba(83,151,226,.35);outline-offset:2px}.app-shell{min-height:100vh;display:grid;grid-template-columns:228px minmax(0,1fr);max-width:1920px;margin:0 auto;position:relative}.sidebar{position:sticky;top:0;height:100vh;padding:25px 16px 20px 18px;background:linear-gradient(180deg,rgba(72,139,202,.93),rgba(72,132,190,.92));border-right:1px solid rgba(255,255,255,.42);box-shadow:9px 0 36px rgba(66,116,170,.12);display:flex;flex-direction:column;z-index:20;color:#fff}.brand-lockup{display:flex;align-items:center;gap:12px;padding:0 8px 25px}.brand-mark{width:49px;height:49px;border-radius:17px;background:linear-gradient(145deg,#fff,#dcecff);color:#4583c4;display:grid;place-items:center;font-size:27px;box-shadow:0 6px 15px rgba(28,83,142,.2)}.brand-lockup strong{display:block;font-size:17px;letter-spacing:-.3px}.brand-lockup small{display:block;margin-top:2px;font-size:10px;letter-spacing:1.2px;color:rgba(255,255,255,.76);font-weight:800}.side-nav{display:grid;gap:8px}.nav-item{height:48px;display:flex;align-items:center;gap:13px;padding:0 13px;border:0;border-radius:16px;background:transparent;color:rgba(255,255,255,.96);font-weight:800;text-align:left;transition:.2s ease;position:relative}.nav-item span{font-size:23px;width:26px;text-align:center;line-height:1}.nav-item:hover{background:rgba(255,255,255,.14);transform:translateX(2px)}.nav-item.active{background:linear-gradient(180deg,#fff,#e8f4ff);color:#2464b1;box-shadow:0 5px 14px rgba(25,77,133,.2),inset 0 1px 0 #fff}.nav-dot{width:9px;height:9px;position:absolute;right:15px;top:14px;border-radius:50%;background:#ff777f;box-shadow:0 0 0 3px rgba(255,255,255,.25)}.sidebar-bottom{margin-top:auto;padding:14px 5px 0;display:grid;gap:10px;color:rgba(255,255,255,.74);font-size:11px}.cloud-pill{height:32px;border-radius:12px;background:rgba(255,255,255,.16);display:flex;align-items:center;gap:8px;padding:0 10px;color:#fff;font-size:11px;font-weight:800}.status-dot{width:8px;height:8px;border-radius:50%;background:#ffd48a;box-shadow:0 0 0 3px rgba(255,255,255,.18)}.app-main{min-width:0;display:flex;flex-direction:column;min-height:100vh}.topbar{height:96px;display:flex;align-items:center;justify-content:space-between;gap:18px;padding:16px 30px;border-bottom:1px solid rgba(255,255,255,.5);background:rgba(224,239,255,.52);backdrop-filter:blur(14px);position:sticky;top:0;z-index:15}.player-card{display:flex;align-items:center;gap:13px;min-width:260px;max-width:360px;background:rgba(255,255,255,.72);border:1px solid rgba(255,255,255,.9);border-radius:23px;padding:7px 16px 7px 8px;box-shadow:var(--soft-shadow)}.player-avatar{height:54px;width:54px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 40% 28%,#fff,#f5d9e8 55%,#b3c8f9);border:3px solid white;font-size:29px;box-shadow:0 3px 10px rgba(77,110,171,.18)}.player-meta{min-width:0;flex:1}.player-name{font-weight:1000;font-size:18px;white-space:nowrap}.crown{color:#e8a72f;margin-left:4px}.level-line{display:flex;align-items:center;gap:8px;margin-top:3px;position:relative}.level-line>b{font-size:13px;white-space:nowrap}.level-line small{font-size:9px;position:absolute;left:70px;top:2px;color:#fff;font-weight:900;text-shadow:0 1px 2px #6c84ba;pointer-events:none}.xp-track{height:11px;flex:1;min-width:90px;border-radius:99px;background:#c9d9ef;overflow:hidden;border:1px solid rgba(85,120,171,.15)}.xp-track i{height:100%;display:block;background:linear-gradient(90deg,#a98cf5,#6d9bea);border-radius:99px;box-shadow:0 0 8px rgba(166,132,245,.5)}.top-resources{display:flex;align-items:center;gap:10px}.resource-chip{height:44px;min-width:130px;padding:0 10px;display:flex;align-items:center;gap:9px;border-radius:17px;border:1px solid rgba(255,255,255,.9);background:rgba(255,255,255,.75);box-shadow:var(--soft-shadow);color:#234d83}.resource-chip strong{font-size:15px;font-weight:1000;letter-spacing:.2px}.resource-icon{height:29px;width:29px;display:grid;place-items:center;border-radius:50%;font-size:20px}.resource-icon.droplet{color:#fff;background:linear-gradient(145deg,#74d7f7,#3c91df);text-shadow:0 1px 2px #438ac1}.resource-icon.coin{color:#fff;background:linear-gradient(145deg,#ffd96c,#eea92b);text-shadow:0 1px 2px #b77a20}.resource-chip button{margin-left:auto;border:0;background:#eaf4ff;color:#4187ce;width:25px;height:25px;border-radius:50%;font-size:20px;line-height:1}.top-actions{display:flex;gap:10px;align-items:center}.round-icon,.mobile-menu{position:relative;width:45px;height:45px;border:1px solid rgba(255,255,255,.96);border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.82);color:#28588f;font-size:22px;box-shadow:var(--soft-shadow)}.round-icon:hover,.mobile-menu:hover{transform:translateY(-2px);background:white}.notification-dot{position:absolute;width:8px;height:8px;border-radius:50%;background:#f46b79;right:7px;top:7px;border:1px solid #fff}.mobile-menu{display:none}.page-container{padding:25px 28px 40px;flex:1;min-width:0}.page-view{max-width:1500px;margin:0 auto}.home-grid{display:grid;grid-template-columns:minmax(480px,1fr) minmax(300px,365px);gap:25px;align-items:start}.stage-column{min-width:0}.stage-heading{display:flex;align-items:center;justify-content:space-between;gap:15px;margin:0 3px 12px}.eyebrow{font-size:9px;letter-spacing:1.4px;color:#7292b8;font-weight:1000}.stage-heading h1{font-size:22px;line-height:1.2;letter-spacing:-.5px;margin:4px 0 0;font-weight:1000;color:#17457d}.stage-heading h1 span{color:#658cd0}.live-badge{font-size:9px;letter-spacing:.65px;font-weight:1000;color:#3f9c83;border-radius:99px;background:rgba(226,255,246,.85);padding:7px 10px;white-space:nowrap;border:1px solid #c6efdf}.live-badge i{display:inline-block;width:6px;height:6px;border-radius:50%;background:#57c49b;margin:0 5px 1px 0;box-shadow:0 0 0 3px rgba(87,196,155,.14)}.pet-stage-wrap{padding:4px 5px 0}.pet-stage{height:clamp(350px,47vw,535px);min-height:350px;max-height:560px;border-radius:45% 45% 37% 37% / 29% 29% 24% 24%;position:relative;overflow:hidden;isolation:isolate;background:radial-gradient(ellipse at 50% 49%,rgba(255,255,255,.18),transparent 62%),linear-gradient(145deg,rgba(153,213,240,.48),rgba(184,183,239,.28));border:1px solid rgba(255,255,255,.82);box-shadow:inset 0 0 0 8px rgba(255,255,255,.18),inset 0 -20px 45px rgba(125,166,224,.13),0 18px 38px rgba(67,114,179,.12)}.pet-stage:before,.pet-stage:after{content:"";position:absolute;z-index:0;pointer-events:none;border-radius:50%;filter:blur(1px)}.pet-stage:before{width:65%;height:70%;left:17%;top:10%;border:2px solid rgba(255,255,255,.45);box-shadow:0 0 0 7px rgba(255,255,255,.06),0 0 30px rgba(255,255,255,.35)}.pet-stage:after{width:90%;height:50%;left:5%;bottom:-35%;background:rgba(255,255,255,.15);filter:blur(20px)}#petCanvas{position:absolute;inset:0;width:100%;height:100%;z-index:1;touch-action:pan-y;outline:none}.stage-topline{position:absolute;z-index:3;top:21px;left:24px;right:24px;display:flex;justify-content:space-between;pointer-events:none}.glass-tag,.pet-level-tag{background:rgba(255,255,255,.56);backdrop-filter:blur(9px);border:1px solid rgba(255,255,255,.68);padding:7px 11px;border-radius:99px;font-size:9px;letter-spacing:.6px;font-weight:1000;color:#3d6c9b}.pet-level-tag{color:#7b6bc2}.thought-bubble{position:absolute;right:23%;top:24%;z-index:3;width:62px;height:62px;border-radius:50% 50% 50% 14%;display:grid;place-items:center;background:rgba(255,255,255,.85);color:#f18da9;font-size:33px;box-shadow:0 7px 20px rgba(57,111,168,.13);transform:rotate(12deg);animation:floatBubble 3.5s ease-in-out infinite;pointer-events:none}.scene-caption{position:absolute;z-index:3;left:0;right:0;bottom:17px;display:flex;flex-direction:column;align-items:center;gap:4px;pointer-events:none;color:#315e90;font-weight:1000;text-shadow:0 1px 4px rgba(255,255,255,.9)}.scene-caption span:first-child{font-size:13px}.scene-hint{font-size:9px;color:#6788b2;font-weight:800}.scene-fallback{position:absolute;z-index:7;inset:0;background:rgba(236,246,255,.92);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:25px}.scene-fallback[hidden]{display:none}.fallback-icon{font-size:45px}.scene-fallback strong{margin-top:5px;font-size:17px}.scene-fallback p{color:#6683a5;font-size:12px;max-width:300px}.feed-control-row{display:grid;grid-template-columns:1fr minmax(225px,300px) 1fr;align-items:center;gap:13px;margin: -5px 12px 0;position:relative;z-index:4}.feed-side-note{display:flex;align-items:center;gap:6px;color:#6584aa;font-size:10px;font-weight:900}.feed-side-note.right{justify-content:flex-end}.mini-spark{color:#efa72d;font-size:20px}.feed-button{border:2px solid rgba(255,255,255,.98);border-radius:24px;min-height:72px;padding:7px 19px;display:flex;align-items:center;justify-content:center;gap:12px;color:#fff;background:linear-gradient(105deg,#5daced,#6b8ff0 62%,#a88de9);box-shadow:0 9px 20px rgba(73,126,207,.28),inset 0 2px 1px rgba(255,255,255,.65);transition:.2s ease}.feed-button:hover:not(:disabled){transform:translateY(-3px);box-shadow:0 13px 25px rgba(73,126,207,.34),inset 0 2px 1px rgba(255,255,255,.65)}.feed-button:disabled{opacity:.76;cursor:not-allowed;filter:saturate(.78)}.feed-button b{display:block;font-size:20px;line-height:1.05;letter-spacing:-.5px}.feed-button small{display:block;font-size:10px;font-weight:800;opacity:.88;margin-top:4px}.feed-drop{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.2);font-size:29px;text-shadow:0 2px 5px rgba(37,73,153,.4)}.feed-arrow{font-size:20px;opacity:.8}.action-panel{margin-top:18px;padding:15px 16px 12px;border-radius:24px;background:rgba(255,255,255,.62);border:1px solid rgba(255,255,255,.94);box-shadow:var(--soft-shadow)}.action-panel-title{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;color:#55769e}.action-panel-title span{font-size:9px;letter-spacing:1px;font-weight:1000}.action-panel-title small{font-size:9px;font-weight:800}.action-strip{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px}.pet-action{height:78px;min-width:0;border:1px solid #e3edfa;border-radius:20px;background:linear-gradient(180deg,#fff,#f0f6ff);display:flex;align-items:center;justify-content:center;flex-direction:column;gap:5px;color:#2f5785;box-shadow:0 4px 10px rgba(81,122,174,.08);transition:.18s ease}.pet-action:hover{transform:translateY(-4px);border-color:#bcd8f5;box-shadow:0 8px 17px rgba(81,122,174,.14)}.pet-action span{font-size:25px;line-height:1}.pet-action b{font-size:10px;white-space:nowrap}.action-feedback{font-size:10px;color:#7890ad;text-align:center;margin-top:9px;min-height:14px;font-weight:700}.right-column{display:grid;gap:15px}.panel{background:rgba(255,255,255,.8);border:1px solid rgba(255,255,255,.96);border-radius:25px;padding:17px 17px 16px;box-shadow:var(--soft-shadow);backdrop-filter:blur(12px)}.panel-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:13px}.panel-title{display:flex;align-items:center;gap:10px;min-width:0}.panel-icon{width:36px;height:36px;display:grid;place-items:center;border-radius:14px;background:linear-gradient(145deg,#eef7ff,#e8e6ff);font-size:19px}.panel-title h2{margin:0;font-size:15px;letter-spacing:-.25px;font-weight:1000;color:#1a477c}.panel-title small{font-size:9px;color:#839bb8;font-weight:800}.help-button{width:25px;height:25px;border-radius:50%;border:1px solid #dce8f7;background:#fff;color:#7b93b3;font-weight:1000}.evolution-block{background:linear-gradient(120deg,#f3f8ff,#f1f0ff);border:1px solid #e7effc;border-radius:16px;padding:11px 12px 9px;margin-bottom:13px}.evolution-title{font-size:11px;font-weight:800;color:#43648b}.evolution-title b{font-size:12px;color:#164d88}.evolution-track{display:flex;align-items:center;gap:4px;margin:10px 0 7px}.evo-node{width:25px;height:25px;flex:0 0 25px;border-radius:50%;display:grid;place-items:center;background:#a9b4fa;color:white;font-size:11px;box-shadow:0 3px 8px rgba(131,137,213,.2)}.evo-node.done{background:#8b9bed}.evo-node.locked{background:#d3e0ef;color:white}.evolution-track i{height:3px;flex:1;background:#d3deef;border-radius:9px}.evolution-track i.done{background:linear-gradient(90deg,#9aa5ee,#7cbbea)}.evolution-block>small{font-size:9px;color:#8a9fba;font-weight:700}.mood-row{display:flex;align-items:center;justify-content:space-between;margin:0 2px 12px;font-size:12px;color:#315a87}.mood-chip{border-radius:99px;background:#fff4d8;color:#99671d;padding:5px 9px;font-size:10px;font-weight:1000}.stat-list{display:grid;gap:12px}.stat-item{display:flex;align-items:center;gap:10px}.stat-emoji{width:32px;height:32px;display:grid;place-items:center;border-radius:12px;font-size:20px}.stat-emoji.energy{background:#e4f7d8;color:#52ad59}.stat-emoji.health{background:#ffe6ed;color:#ed7f9d}.stat-emoji.fullness{background:#fff0d7;color:#d69743}.stat-main{min-width:0;flex:1}.stat-label{display:flex;align-items:center;justify-content:space-between;margin-bottom:5px;font-size:11px}.stat-label b{font-weight:900;color:#3d5e85}.stat-label strong{font-weight:1000;color:#254d7b}.meter{height:9px;border-radius:99px;background:#e1eaf4;overflow:hidden;box-shadow:inset 0 1px 2px rgba(66,98,140,.1)}.meter i{display:block;height:100%;border-radius:99px;transition:width .35s ease}.energy-fill{background:linear-gradient(90deg,#83d77c,#54bc72);box-shadow:0 0 7px rgba(80,190,117,.25)}.health-fill{background:linear-gradient(90deg,#ff9ab6,#ea6f91)}.fullness-fill{background:linear-gradient(90deg,#f4c56e,#dca149)}.care-footer{border-top:1px solid #e8eff7;padding-top:11px;margin-top:13px;display:flex;align-items:center;justify-content:space-between;font-size:9px;color:#8298b4}.text-button{background:transparent;border:0;color:#498acb;font-size:10px;font-weight:1000;padding:5px}.quick-panel .panel-heading{margin-bottom:8px}.quick-game{display:flex;align-items:center;gap:10px;width:100%;height:53px;border:1px solid #e6eef8;border-radius:15px;background:linear-gradient(100deg,#f7faff,#edf4ff);padding:5px 8px;margin-top:7px;text-align:left;color:#234c7e;transition:.18s}.quick-game:hover{transform:translateX(3px);background:white}.game-art{height:40px;width:46px;border-radius:13px;display:grid;place-items:center;font-size:22px;background:#fff;box-shadow:0 3px 8px rgba(74,111,161,.1)}.runner-art{background:#ffe5ed}.hide-art{background:#e2f6e9}.quiz-art{background:#eee7ff}.quick-game>span:nth-child(2){flex:1;min-width:0}.quick-game b{display:block;font-size:11px;font-weight:1000}.quick-game small{display:block;color:#8a9fbb;font-size:9px;margin-top:2px}.quick-game i{width:25px;height:25px;border-radius:50%;display:grid;place-items:center;font-style:normal;background:linear-gradient(140deg,#7bc4f4,#4b88e5);color:#fff;font-size:10px;box-shadow:0 3px 7px rgba(75,136,229,.24)}.mini-quest{padding-bottom:14px}.mini-quest .panel-heading{margin-bottom:10px}.quest-line{display:flex;justify-content:space-between;font-size:10px;font-weight:900;color:#4c6c94;margin-bottom:6px}.quest-line b{color:#357ab9}.quest-fill{background:linear-gradient(90deg,#a890f4,#6cabe8)}.quest-reward{margin-top:8px;font-size:9px;color:#849ab7}.quest-reward b{color:#d79b34}.bottom-nav{display:none}.dynamic-page{min-height:65vh}.page-head{display:flex;justify-content:space-between;align-items:flex-end;gap:15px;margin:0 0 22px}.page-head .eyebrow{margin-bottom:5px}.page-head h1{margin:0;font-size:27px;letter-spacing:-.8px;color:#16487e}.page-head p{margin:5px 0 0;color:#7893b4;font-size:12px;font-weight:700}.soft-button,.primary-button,.outline-button{border:1px solid #d5e6f7;border-radius:14px;padding:10px 15px;font-size:11px;font-weight:1000;color:#356fae;background:linear-gradient(180deg,#fff,#edf6ff);box-shadow:0 4px 10px rgba(65,112,169,.08)}.primary-button{color:#fff;border:1px solid rgba(255,255,255,.8);background:linear-gradient(100deg,#56a9e7,#8c8be8);box-shadow:0 7px 15px rgba(92,139,210,.22)}.outline-button{background:rgba(255,255,255,.65)}.card-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.content-card{padding:19px;border-radius:22px;background:rgba(255,255,255,.82);border:1px solid white;box-shadow:var(--soft-shadow);min-width:0}.content-card h3{margin:0 0 5px;font-size:15px;color:#1c4d81}.content-card p{margin:0;color:#8098b6;font-size:11px;line-height:1.55}.big-card-icon{height:56px;width:56px;border-radius:18px;display:grid;place-items:center;font-size:27px;background:linear-gradient(145deg,#eef8ff,#e8e8ff);margin-bottom:14px}.card-meta{display:flex;justify-content:space-between;align-items:center;margin-top:14px;color:#8298b3;font-size:10px}.tag{display:inline-block;border-radius:99px;padding:5px 9px;background:#edf5ff;color:#5b88b8;font-weight:900;font-size:9px}.quiz-card{max-width:800px;margin:0 auto;padding:26px}.quiz-topline{display:flex;justify-content:space-between;color:#7d96b7;font-size:10px;font-weight:900}.quiz-progress{height:7px;border-radius:99px;background:#e3edf8;margin:12px 0 23px;overflow:hidden}.quiz-progress i{display:block;height:100%;background:linear-gradient(90deg,#7dbce9,#a68be8)}.quiz-question{font-size:20px;line-height:1.45;color:#1c4b80;margin:0 0 18px}.answer-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.answer-option{border:1px solid #dce9f7;background:#f8fbff;border-radius:14px;text-align:left;padding:13px;color:#426589;font-size:12px;font-weight:900;min-height:50px}.answer-option:hover{border-color:#8dbce5;background:#f0f8ff}.answer-option.correct{background:#e8f8ef;border-color:#83d1a6;color:#24784b}.answer-option.wrong{background:#fff0f2;border-color:#f1a0af;color:#a7465d}.quiz-explanation{padding:13px 15px;margin-top:15px;border-radius:13px;background:#f0f7ff;color:#58789e;font-size:11px;line-height:1.55}.quiz-foot{display:flex;justify-content:space-between;align-items:center;margin-top:18px}.shop-price{display:flex;align-items:center;gap:5px;color:#c58c28;font-weight:1000}.settings-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.setting-row{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px 0;border-bottom:1px solid #eaf0f7}.setting-row:last-child{border-bottom:0}.setting-row b{display:block;font-size:11px;color:#375d88}.setting-row small{display:block;font-size:9px;color:#849bb8;margin-top:3px}.field{width:100%;height:42px;border:1px solid #dbe8f6;border-radius:12px;background:#fbfdff;padding:0 12px;color:#31587f;font-size:11px;outline:none}.field-label{display:block;color:#6483a5;font-size:10px;font-weight:900;margin:12px 0 5px}.field-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}.toggle{width:42px;height:24px;border-radius:99px;border:0;padding:3px;background:#d8e4f1;transition:.2s;flex-shrink:0}.toggle:after{content:"";display:block;width:18px;height:18px;border-radius:50%;background:white;box-shadow:0 2px 4px #8aa1bd;transition:.2s}.toggle.on{background:#74c9ab}.toggle.on:after{transform:translateX(18px)}.cloud-status{padding:12px;border-radius:13px;background:#f0f7ff;color:#5d7da3;font-size:10px;line-height:1.5;margin-top:12px}.cloud-status.ok{background:#ecf9f1;color:#377e5c}.cloud-status.error{background:#fff0f2;color:#9b5260}.modal-backdrop{position:fixed;inset:0;z-index:80;display:grid;place-items:center;padding:18px;background:rgba(35,67,108,.35);backdrop-filter:blur(7px)}.modal-backdrop[hidden]{display:none}.modal-card{position:relative;width:min(480px,100%);max-height:min(85vh,720px);overflow:auto;border:1px solid white;border-radius:25px;background:linear-gradient(150deg,#fff,#f0f6ff);padding:26px;box-shadow:0 25px 65px rgba(27,64,109,.26)}.modal-close{position:absolute;right:15px;top:12px;border:0;background:#eaf2fc;color:#53769c;width:30px;height:30px;border-radius:50%;font-size:20px}.modal-card h2{margin:0 36px 7px 0;color:#1c4d80;font-size:20px}.modal-card p{font-size:12px;color:#7d95b3;line-height:1.6}.toast-stack{position:fixed;right:20px;bottom:20px;z-index:100;display:grid;gap:9px;max-width:min(360px,calc(100vw - 40px))}.toast{padding:13px 15px;border-radius:16px;background:rgba(255,255,255,.97);border:1px solid white;box-shadow:0 12px 30px rgba(40,76,119,.2);animation:toastIn .2s ease}.toast b{display:block;color:#245586;font-size:12px}.toast small{display:block;color:#8198b5;font-size:10px;margin-top:3px}.toast.error{border-left:4px solid #e88b9b}.toast.success{border-left:4px solid #70c49e}.empty-note{padding:18px;border-radius:15px;background:#f2f7fd;color:#8096b1;font-size:11px;line-height:1.6}.status-line{display:flex;align-items:center;gap:7px;color:#7c94b2;font-size:10px;font-weight:800}.status-line .dot{width:8px;height:8px;border-radius:50%;background:#f4b95b}.status-line .dot.online{background:#69c89d}.theme-swatch{height:75px;border-radius:15px;margin-bottom:12px;background:linear-gradient(135deg,#b8e8f4,#d8d0ff)}.theme-swatch.ocean{background:linear-gradient(135deg,#7ed7e9,#2877bd)}.theme-swatch.cosmos{background:linear-gradient(135deg,#1c306e,#ac84e7)}.theme-swatch.forest{background:linear-gradient(135deg,#bbebc8,#488b7b)}.theme-swatch.crystal{background:linear-gradient(135deg,#c5edff,#7e8de6 58%,#e6d8ff)}.theme-swatch.dream{background:linear-gradient(135deg,#f9d9f0,#b2a7ec 55%,#bce8fa)}.hidden{display:none!important}@keyframes floatBubble{0%,100%{transform:translateY(0) rotate(12deg)}50%{transform:translateY(-8px) rotate(18deg)}}@keyframes toastIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:1200px){.app-shell{grid-template-columns:205px minmax(0,1fr)}.sidebar{padding-left:12px;padding-right:12px}.topbar{padding:14px 20px}.page-container{padding:22px 18px 35px}.home-grid{grid-template-columns:minmax(400px,1fr) minmax(270px,320px);gap:17px}.resource-chip{min-width:115px}.stage-heading h1{font-size:20px}.pet-stage{height:clamp(335px,43vw,480px)}.action-strip{gap:5px}.pet-action{height:72px}.pet-action b{font-size:9px}}
+@media(max-width:980px){.app-shell{grid-template-columns:1fr}.sidebar{position:fixed;left:0;top:0;bottom:0;width:250px;height:100dvh;transform:translateX(-105%);transition:transform .25s;box-shadow:18px 0 45px rgba(29,71,116,.25)}.sidebar.open{transform:translateX(0)}.topbar{height:84px;padding:12px 18px}.home-grid{grid-template-columns:minmax(0,1fr) 300px}.page-container{padding:18px 18px 35px}.player-card{min-width:220px}.mobile-menu{display:grid}.top-actions .round-icon:nth-child(2){display:none}}
+@media(max-width:760px){body{background:linear-gradient(145deg,#ddecff,#edf4ff 55%,#e5e9ff)}.topbar{height:76px;padding:8px 12px;gap:8px}.player-card{min-width:0;flex:1;max-width:260px;padding:5px 9px 5px 5px;border-radius:18px;gap:8px}.player-avatar{width:43px;height:43px;font-size:24px}.player-name{font-size:14px}.level-line{gap:5px}.level-line>b{font-size:10px}.level-line small{left:55px;font-size:7px;top:2px}.xp-track{height:8px;min-width:65px}.top-resources{gap:5px}.resource-chip{height:34px;min-width:0;padding:0 6px;gap:5px;border-radius:13px}.resource-chip strong{font-size:10px}.resource-icon{height:22px;width:22px;font-size:14px}.resource-chip button{display:none}.top-actions{gap:5px}.round-icon,.mobile-menu{width:34px;height:34px;font-size:17px}.top-actions .round-icon:nth-child(2),.top-actions .round-icon:nth-child(3){display:none}.page-container{padding:14px 12px 95px}.home-grid{display:flex;flex-direction:column;gap:13px}.stage-column{width:100%}.stage-heading{margin:0 4px 9px}.stage-heading h1{font-size:18px}.eyebrow{font-size:8px}.live-badge{font-size:8px;padding:6px 8px}.pet-stage-wrap{padding:0}.pet-stage{height:clamp(310px,92vw,430px);min-height:300px;border-radius:37% 37% 29% 29% / 22% 22% 20% 20%}.stage-topline{top:13px;left:14px;right:14px}.glass-tag,.pet-level-tag{font-size:7px;padding:6px 8px}.thought-bubble{width:46px;height:46px;font-size:25px;right:17%;top:23%}.scene-caption{bottom:12px}.scene-caption span:first-child{font-size:11px}.scene-hint{font-size:8px}.feed-control-row{grid-template-columns:1fr minmax(180px,240px) 1fr;margin:-4px 0 0;gap:5px}.feed-side-note{font-size:8px;gap:4px}.feed-side-note.right{justify-content:flex-end;text-align:right}.feed-button{min-height:61px;border-radius:19px;padding:6px 10px;gap:8px}.feed-button b{font-size:16px}.feed-button small{font-size:8px}.feed-drop{width:32px;height:32px;font-size:22px}.feed-arrow{display:none}.action-panel{margin-top:13px;padding:11px 9px 8px;border-radius:19px}.action-panel-title{margin:0 3px 8px}.action-panel-title span{font-size:8px}.action-panel-title small{font-size:8px}.action-strip{grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}.pet-action{height:61px;border-radius:14px;gap:4px}.pet-action span{font-size:19px}.pet-action b{font-size:8px}.action-feedback{font-size:9px;margin-top:6px}.right-column{width:100%;grid-template-columns:1fr 1fr;gap:10px}.pet-status-panel{grid-column:1/-1}.panel{padding:13px;border-radius:19px}.panel-heading{margin-bottom:10px}.panel-title h2{font-size:13px}.panel-title small{font-size:8px}.panel-icon{width:31px;height:31px;font-size:16px;border-radius:11px}.evolution-block{padding:9px 10px;margin-bottom:10px}.evolution-title{font-size:10px}.evolution-track{margin:8px 0 5px}.evo-node{width:22px;height:22px;flex-basis:22px}.evolution-block>small{font-size:8px}.mood-row{font-size:10px;margin-bottom:9px}.mood-chip{font-size:9px;padding:4px 7px}.stat-list{grid-template-columns:repeat(3,1fr);gap:8px}.stat-item{gap:6px;align-items:flex-start}.stat-emoji{width:26px;height:26px;font-size:15px;border-radius:9px}.stat-label{font-size:8px;display:block;margin:1px 0 5px}.stat-label strong{display:block;margin-top:2px;font-size:10px}.meter{height:7px}.care-footer{font-size:8px;padding-top:8px;margin-top:10px}.quick-game{height:46px;margin-top:5px}.game-art{height:34px;width:36px;font-size:18px}.quick-game b{font-size:9px}.quick-game small{font-size:8px}.quick-game i{width:21px;height:21px}.mini-quest{padding-bottom:12px}.quest-line{font-size:9px}.bottom-nav{position:fixed;display:flex;justify-content:space-around;align-items:center;left:9px;right:9px;bottom:max(8px,env(safe-area-inset-bottom));height:65px;padding:5px 7px;background:rgba(255,255,255,.92);backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.98);border-radius:22px;box-shadow:0 9px 30px rgba(54,93,143,.2);z-index:30}.bottom-nav button{flex:1;height:53px;border:0;background:transparent;color:#7892b4;border-radius:16px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px}.bottom-nav button span{font-size:21px;line-height:1.1}.bottom-nav button small{font-size:8px;font-weight:900}.bottom-nav button.active{color:#2d72ba;background:#edf5ff}.page-head h1{font-size:22px}.page-head p{font-size:10px}.page-head{margin-bottom:16px}.card-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.content-card{padding:14px;border-radius:17px}.content-card h3{font-size:12px}.content-card p{font-size:9px}.big-card-icon{height:45px;width:45px;font-size:22px;border-radius:14px;margin-bottom:10px}.settings-grid{grid-template-columns:1fr;gap:10px}.quiz-card{padding:17px}.quiz-question{font-size:16px}.answer-list{grid-template-columns:1fr;gap:8px}.answer-option{padding:11px;font-size:11px;min-height:45px}.modal-card{padding:22px 18px}.toast-stack{right:12px;bottom:85px}}
+@media(max-width:390px){.top-resources .resource-chip:nth-child(2){display:none}.player-card{max-width:195px}.feed-control-row{grid-template-columns:1fr minmax(172px,210px) 1fr}.feed-side-note{font-size:7px}.right-column{grid-template-columns:1fr}.pet-status-panel{grid-column:auto}.stat-list{grid-template-columns:repeat(3,1fr)}.pet-action b{font-size:7px}.action-panel-title small{max-width:110px;text-align:right}}
+@media(min-width:1450px){.page-container{padding-left:38px;padding-right:38px}.home-grid{grid-template-columns:minmax(620px,1fr) 390px;gap:30px}.pet-stage{height:560px}.right-column{gap:18px}.panel{padding:20px}.pet-action{height:85px}.pet-action span{font-size:28px}.pet-action b{font-size:11px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
+/* Independent player/pet progression and morphology collection */
+.pet-xp-track{display:block;width:100%;min-width:0;height:10px;margin:9px 0 6px;background:#d7e3f3}.pet-xp-track i{background:linear-gradient(90deg,#8d9df2,#b497ec,#70c7d6)}.evolution-progress-meta{display:flex;justify-content:space-between;align-items:center;gap:8px;min-width:0}.evolution-progress-meta small{font-size:9px;color:#8197b3;font-weight:800}.evolution-progress-meta span{font-size:9px;color:#8b78c8;font-weight:900;text-align:right}.morphology-chip{margin-left:auto;padding:4px 8px;border-radius:99px;background:#f0edff;color:#7969bd;font-size:9px;font-weight:900;white-space:nowrap}
+.morphology-card{position:relative;overflow:hidden}.morphology-card .morphology-art{height:96px;border-radius:16px;margin-bottom:12px;display:grid;place-items:center;background:radial-gradient(circle at 50% 40%,#fff 0,rgba(255,255,255,.5) 30%,transparent 68%),linear-gradient(135deg,#d8efff,#e8dcff);font-size:42px}.morphology-card .morphology-art.star{background:radial-gradient(circle,#fff7da,#ffe1bd 35%,#d9e7ff 75%)}.morphology-card .morphology-art.crystal{background:linear-gradient(135deg,#c7f1ff,#c8c5ff)}.morphology-card .morphology-art.galaxy{background:linear-gradient(135deg,#34336f,#a58ce8)}.morphology-card .morphology-art.rainbow{background:linear-gradient(120deg,#f8c6d9,#ffe5af,#c7f4ed,#cdd5ff)}.morphology-card .morphology-actions{display:flex;gap:7px;margin-top:12px}.morphology-card .morphology-actions button{flex:1;min-width:0}.rarity-tag{font-size:9px;font-weight:1000;border-radius:99px;padding:4px 8px;background:#f2f5fb;color:#7188a8}
+@media(max-width:760px){.evolution-progress-meta small,.evolution-progress-meta span{font-size:8px}.morphology-card .morphology-art{height:78px;font-size:34px}.morphology-chip{max-width:110px;overflow:hidden;text-overflow:ellipsis}}
+
+
+/* PetriBio Lab — primary CSS 3D renderer. The Petri dish owns the pet anchor and its coordinate system. */
+.pet-stage{overflow:hidden;isolation:isolate;perspective:1150px;perspective-origin:50% 48%;background:radial-gradient(ellipse at 50% 44%,rgba(255,255,255,.52),transparent 56%),linear-gradient(145deg,#a8d5ee 0%,#b8d9f0 48%,#c5c5ef 100%)}
+.pet-stage:before,.pet-stage:after{display:none}
+#cssPetriScene{position:absolute;inset:0;z-index:1;overflow:hidden;touch-action:pan-y;}
+.css3d-world{position:absolute;inset:0;overflow:hidden;perspective:1100px;perspective-origin:50% 46%;transform-style:preserve-3d;isolation:isolate;--culture-a:rgba(119,220,218,.76);--culture-b:rgba(120,179,230,.48);--pet-a:#f2d7ff;--pet-b:#c5a7f6;--pet-c:#a4c7ff;--pet-glow:rgba(205,178,255,.48);--spark:#fff2c8;--accent:#8ecdf3}
+.css3d-world:before{content:"";position:absolute;inset:-18%;z-index:-3;background:radial-gradient(ellipse at 50% 30%,rgba(255,255,255,.4),transparent 42%),radial-gradient(ellipse at 14% 78%,rgba(148,227,216,.4),transparent 28%),radial-gradient(ellipse at 88% 14%,rgba(185,176,248,.32),transparent 32%);animation:world-breathe 12s ease-in-out infinite alternate;pointer-events:none}
+.world-atmosphere{position:absolute;inset:0;z-index:-2;background:radial-gradient(ellipse at 50% 75%,rgba(255,255,255,.28),transparent 47%);pointer-events:none}
+.world-stars{position:absolute;inset:0;pointer-events:none;opacity:.5;background-image:radial-gradient(circle,rgba(255,255,255,.9) 0 1px,transparent 1.7px),radial-gradient(circle,rgba(255,255,255,.62) 0 1px,transparent 1.8px);background-size:73px 81px,119px 97px;background-position:0 0,28px 32px;animation:star-drift 24s linear infinite}
+.world-stars-b{opacity:.25;transform:scale(1.3);animation-duration:38s;animation-direction:reverse}
+.world-crystal{position:absolute;width:25px;height:43px;z-index:1;opacity:.7;transform-style:preserve-3d;clip-path:polygon(50% 0,100% 27%,75% 100%,25% 100%,0 27%);background:linear-gradient(125deg,rgba(255,255,255,.95),rgba(145,211,255,.62) 42%,rgba(185,157,243,.7));filter:drop-shadow(0 5px 10px rgba(90,132,190,.25));animation:crystal-float 7s ease-in-out infinite}
+.crystal-one{left:14%;top:25%;transform:rotate(-16deg) translateZ(28px)}.crystal-two{right:15%;top:59%;width:18px;height:31px;animation-delay:-3.6s;transform:rotate(24deg) translateZ(40px)}
+.world-planet,.world-nebula{position:absolute;pointer-events:none;opacity:0;transition:opacity .6s ease}
+.world-planet{width:62px;height:62px;right:17%;top:18%;border-radius:50%;background:radial-gradient(circle at 30% 27%,#fff,#a8c8ee 28%,#927ec6 70%,#5f78af);box-shadow:0 0 28px rgba(193,177,255,.62),inset -9px -8px 18px rgba(65,62,130,.26);transform:translateZ(55px);animation:planet-float 12s ease-in-out infinite}
+.world-nebula{width:65%;height:65%;left:16%;top:7%;border-radius:50%;background:radial-gradient(ellipse,rgba(208,164,255,.24),rgba(116,210,242,.12) 36%,transparent 70%);filter:blur(22px);transform:translateZ(-15px)}
+.css3d-world[data-theme="galaxy"]{--culture-a:rgba(94,91,165,.77);--culture-b:rgba(60,88,151,.64);--pet-a:#d9c4ff;--pet-b:#9b81e5;--pet-c:#8bd8ff;--pet-glow:rgba(173,147,255,.65);--spark:#f4dcff;--accent:#b5a4ff;background:linear-gradient(155deg,#25355f,#46538b 48%,#7869a6)}
+.css3d-world[data-theme="galaxy"] .world-planet,.css3d-world[data-theme="galaxy"] .world-nebula{opacity:1}.css3d-world[data-theme="galaxy"] .world-stars{opacity:.95}
+.css3d-world[data-theme="crystal"]{--culture-a:rgba(170,221,255,.7);--culture-b:rgba(157,177,239,.58);--pet-a:#e3f7ff;--pet-b:#b8c7fc;--pet-c:#8cbbff;--pet-glow:rgba(181,227,255,.7);--accent:#c5edff;background:linear-gradient(140deg,#94b9dd,#b8c7ed 54%,#d8d5fa)}
+.css3d-world[data-theme="ocean"]{--culture-a:rgba(92,211,218,.78);--culture-b:rgba(54,155,204,.58);--pet-a:#d2fff5;--pet-b:#9de4e8;--pet-c:#77bff0;--pet-glow:rgba(116,230,222,.62);--accent:#86eee2;background:linear-gradient(140deg,#70b9d6,#9bdbe7 52%,#b7d7ef)}
+.css3d-world[data-theme="forest"]{--culture-a:rgba(157,218,167,.72);--culture-b:rgba(96,173,150,.56);--pet-a:#f0ffd7;--pet-b:#bfe7a6;--pet-c:#91d5b3;--pet-glow:rgba(178,230,161,.6);--accent:#b6e9ab;background:linear-gradient(140deg,#a6d9bd,#c5e8ca 55%,#d2e8e3)}
+.css3d-world[data-theme="dream"]{--culture-a:rgba(198,188,248,.72);--culture-b:rgba(151,176,238,.56);--pet-a:#fff0ff;--pet-b:#d6b6ff;--pet-c:#a7c7ff;--pet-glow:rgba(236,190,255,.68);--accent:#f1c9ff;background:linear-gradient(140deg,#b4b8ea,#d9c6f2 52%,#add8f2)}
+.petri-dish-3d{position:absolute;left:50%;top:50%;width:min(88%,780px);height:88%;transform:translate(-50%,-50%);transform-style:preserve-3d;pointer-events:none;z-index:4}
+.dish-under-shadow{position:absolute;left:7%;right:7%;bottom:8%;height:36%;border-radius:50%;background:rgba(49,87,139,.23);filter:blur(22px);transform:rotateX(66deg) translateZ(-42px)}
+.dish-bottom{position:absolute;left:6%;top:10%;width:88%;height:82%;border-radius:50%;background:linear-gradient(145deg,rgba(255,255,255,.65),rgba(143,192,226,.24) 48%,rgba(135,140,201,.34));border:2px solid rgba(255,255,255,.78);box-shadow:inset 0 8px 20px rgba(255,255,255,.72),inset 0 -15px 28px rgba(102,146,193,.3),0 20px 25px rgba(63,105,161,.17);transform:rotateX(40deg) translateZ(-29px)}
+.dish-glass-wall{position:absolute;left:4%;top:5%;width:92%;height:88%;border-radius:50%;border:13px solid rgba(255,255,255,.35);box-shadow:inset 0 0 0 2px rgba(255,255,255,.65),0 0 0 2px rgba(117,173,219,.25),inset 0 4px 16px rgba(255,255,255,.75);transform:rotateX(40deg) translateZ(-6px);background:linear-gradient(180deg,rgba(255,255,255,.22),rgba(146,192,229,.12));}
+.dish-culture{position:absolute;left:10%;top:11%;width:80%;height:78%;border-radius:50%;background:radial-gradient(ellipse at 44% 34%,rgba(255,255,255,.4),transparent 52%),radial-gradient(ellipse at 72% 76%,var(--culture-a),transparent 45%),linear-gradient(135deg,var(--culture-a),var(--culture-b));border:1px solid rgba(255,255,255,.55);box-shadow:inset 0 0 22px rgba(255,255,255,.55),inset 0 -14px 20px rgba(80,124,179,.12);transform:rotateX(40deg) translateZ(2px);}
+.dish-glass-top{position:absolute;left:4%;top:5%;width:92%;height:88%;border-radius:50%;border:2px solid rgba(255,255,255,.75);background:linear-gradient(155deg,rgba(255,255,255,.16),transparent 43%,rgba(255,255,255,.09));box-shadow:inset 0 5px 12px rgba(255,255,255,.75),0 0 16px rgba(255,255,255,.22);transform:rotateX(40deg) translateZ(17px)}
+.dish-rim-highlight{position:absolute;left:8%;top:8%;width:84%;height:82%;border-radius:50%;border-top:4px solid rgba(255,255,255,.9);border-left:2px solid rgba(255,255,255,.65);filter:drop-shadow(0 2px 4px rgba(255,255,255,.55));transform:rotateX(40deg) translateZ(28px)}
+.dish-bubble{position:absolute;z-index:2;border-radius:50%;background:radial-gradient(circle at 30% 25%,#fff,rgba(255,255,255,.58) 16%,rgba(167,235,245,.26) 53%,rgba(255,255,255,.1));border:1px solid rgba(255,255,255,.82);box-shadow:inset -3px -4px 8px rgba(89,171,207,.19),0 0 12px rgba(255,255,255,.48);animation:bubble-rise 7s ease-in-out infinite;transform:translateZ(58px)}
+.bubble-a{width:32px;height:32px;left:17%;top:55%}.bubble-b{width:17px;height:17px;left:75%;top:48%;animation-delay:-2s}.bubble-c{width:23px;height:23px;left:65%;top:72%;animation-delay:-4s}.bubble-d{width:12px;height:12px;left:28%;top:34%;animation-delay:-5s}
+.dish-deco{position:absolute;z-index:2;transform:translateZ(40px);filter:drop-shadow(0 5px 5px rgba(79,132,174,.2));opacity:.8}
+.deco-leaf{left:16%;top:39%;width:37px;height:21px;border-radius:100% 0 100% 0;background:linear-gradient(135deg,#d4faac,#7ed6a4);transform:rotate(-28deg) translateZ(45px)}
+.deco-crystal{right:16%;top:38%;width:24px;height:38px;clip-path:polygon(50% 0,100% 24%,76% 100%,24% 100%,0 24%);background:linear-gradient(135deg,#fff,#a9d8ff 48%,#c6aaff)}
+.deco-flower{right:24%;bottom:22%;width:19px;height:19px;border-radius:50%;background:#ffdbec;box-shadow:0 -10px #ffdbec,0 10px #ffdbec,10px 0 #ffdbec,-10px 0 #ffdbec;transform:translateZ(35px)}
+.pet-character-anchor{position:absolute;left:calc(50% + var(--pet-anchor-x, 0px));top:calc(50% + var(--pet-anchor-y, 0px));width:270px;height:280px;transform:translate(-50%,-50%) translateZ(50px) scale(var(--pet-fit-scale,.68));transform-origin:50% 50%;transform-style:preserve-3d;z-index:10;pointer-events:auto}
+.pet-character{--gaze-x:0px;--gaze-y:0px;--drag-x:0px;--drag-y:0px;--maturity:1;position:absolute;inset:0;transform-style:preserve-3d;cursor:grab;touch-action:manipulation;outline:none;animation:pet-idle-float 5.8s ease-in-out infinite;user-select:none;-webkit-user-select:none}
+.pet-character:focus-visible{filter:drop-shadow(0 0 10px rgba(87,163,229,.7))}.pet-character.is-pressed{cursor:grabbing}
+.pet-ground-shadow{position:absolute;left:24%;right:24%;bottom:14px;height:29px;border-radius:50%;background:rgba(67,99,143,.25);filter:blur(13px);transform:translateZ(-28px) rotateX(70deg);transition:transform .3s ease,opacity .3s ease}
+.pet-body-rig{position:absolute;left:50%;top:50%;width:210px;height:195px;transform:translate(-50%,-50%) translateZ(18px);transform-style:preserve-3d;}
+.pet-body-main{position:absolute;left:10px;top:12px;width:190px;height:174px;border-radius:46% 54% 51% 49% / 47% 47% 53% 53%;transform:translateZ(14px);transform-style:preserve-3d;background:radial-gradient(ellipse at 32% 20%,rgba(255,255,255,.99) 0%,rgba(255,255,255,.48) 13%,transparent 34%),radial-gradient(ellipse at 50% 115%,rgba(117,106,193,.28),transparent 55%),linear-gradient(145deg,var(--pet-a),var(--pet-b) 58%,var(--pet-c));box-shadow:inset 12px 12px 22px rgba(255,255,255,.75),inset -14px -17px 25px rgba(103,111,184,.24),inset 0 -2px 4px rgba(255,255,255,.9),0 19px 25px rgba(77,107,159,.23),0 0 28px var(--pet-glow);animation:pet-breathe 3.6s ease-in-out infinite;transition:background .45s ease,filter .45s ease;}
+.pet-body-main:before{content:"";position:absolute;inset:7px 9px 11px;border-radius:inherit;border:1px solid rgba(255,255,255,.48);box-shadow:inset 0 5px 14px rgba(255,255,255,.24);pointer-events:none;transform:translateZ(7px)}
+.pet-body-main:after{content:"";position:absolute;width:50px;height:17px;left:32px;top:16px;border-radius:50%;background:rgba(255,255,255,.68);filter:blur(7px);transform:rotate(-25deg) translateZ(12px)}
+.pet-body-core{position:absolute;inset:8px;border-radius:inherit;background:radial-gradient(ellipse at 30% 21%,rgba(255,255,255,.32),transparent 37%);transform:translateZ(8px)}
+.pet-body-gloss{position:absolute;left:27px;top:16px;width:54px;height:18px;border-radius:50%;background:rgba(255,255,255,.58);filter:blur(6px);transform:rotate(-26deg) translateZ(23px)}
+.pet-body-rim{position:absolute;inset:-3px;border-radius:inherit;border:1px solid rgba(255,255,255,.55);box-shadow:0 0 16px rgba(255,255,255,.32),inset 0 0 9px rgba(255,255,255,.25);transform:translateZ(4px)}
+.pet-facet{position:absolute;opacity:.28;filter:blur(.2px);pointer-events:none;transform:translateZ(13px)}.facet-a{right:24px;top:38px;width:35px;height:42px;border-radius:65% 35% 65% 35%;background:linear-gradient(145deg,#fff,transparent);transform:rotate(35deg) translateZ(13px)}.facet-b{left:22px;bottom:32px;width:41px;height:20px;border-radius:50%;background:rgba(255,255,255,.45);filter:blur(5px)}.facet-c{right:25px;bottom:25px;width:27px;height:19px;border-radius:50%;background:rgba(95,96,177,.14);filter:blur(5px)}
+.pet-body-lobes{position:absolute;inset:0;transform-style:preserve-3d;display:none;z-index:0}.pet-lobe{position:absolute;display:block;width:70px;height:100px;left:70px;top:1px;border-radius:48% 52% 42% 42%;background:linear-gradient(145deg,var(--pet-a),var(--pet-b) 58%,var(--pet-c));box-shadow:inset 8px 7px 15px rgba(255,255,255,.72),inset -8px -9px 14px rgba(93,101,171,.2),0 7px 12px rgba(77,107,159,.14);transform-origin:50% 80%;}
+.lobe-1{transform:translateZ(5px) rotate(0deg) translateY(-18px)}.lobe-2{transform:translateZ(7px) rotate(72deg) translateY(-18px)}.lobe-3{transform:translateZ(9px) rotate(144deg) translateY(-18px)}.lobe-4{transform:translateZ(7px) rotate(216deg) translateY(-18px)}.lobe-5{transform:translateZ(5px) rotate(288deg) translateY(-18px)}.lobe-6{display:none}
+.pet-face{position:absolute;left:35px;top:54px;width:120px;height:86px;transform:translateZ(34px);transition:transform .35s ease;pointer-events:none}
+.pet-eye{position:absolute;top:8px;width:24px;height:31px;border-radius:50%;background:linear-gradient(145deg,#fff,#e8f1ff);box-shadow:inset 0 -2px 3px rgba(100,128,170,.16),0 1px 4px rgba(109,123,165,.1);overflow:hidden;transform:translateZ(7px)}.eye-left{left:20px}.eye-right{right:20px}
+.eye-pupil{position:absolute;left:5px;top:5px;width:15px;height:21px;border-radius:50%;background:radial-gradient(ellipse at 36% 25%,#8796bd 0 9%,#35436e 38%,#1c3159 78%);transform:translate(var(--gaze-x),var(--gaze-y));transition:transform .15s ease}.eye-pupil b{position:absolute;left:3px;top:3px;width:5px;height:5px;border-radius:50%;background:white;box-shadow:5px 6px 0 -2px rgba(255,255,255,.76)}
+.eye-lid{position:absolute;left:-2px;right:-2px;top:-2px;height:0;border-radius:0 0 50% 50%;background:linear-gradient(180deg,#d0b4ee,#b69ae2);z-index:2;transition:height .12s ease}.pet-brow{position:absolute;width:21px;height:8px;border-top:3px solid rgba(79,55,101,.88);border-radius:50%;top:0;opacity:0;transform:translateZ(8px)}.brow-left{left:18px;transform:rotate(-12deg)}.brow-right{right:18px;transform:rotate(12deg)}
+.pet-cheek{position:absolute;top:48px;width:25px;height:13px;border-radius:50%;background:radial-gradient(ellipse,rgba(255,125,174,.72),rgba(255,157,188,.1));filter:blur(1px);opacity:.65;transform:translateZ(12px)}.cheek-left{left:2px}.cheek-right{right:2px}
+.pet-mouth{position:absolute;left:50%;top:49px;transform:translateX(-50%) translateZ(14px);transition:all .2s ease}.mouth-smile{width:25px;height:17px;border-radius:4px 4px 17px 17px;background:linear-gradient(180deg,#9b385a,#6d2346);border:2px solid rgba(255,255,255,.5);border-top:0;box-shadow:inset 0 3px 2px rgba(255,255,255,.24)}.mouth-o{width:17px;height:22px;border-radius:50%;background:#8e3659;opacity:0}.mouth-sad{width:24px;height:12px;border-top:3px solid #854465;border-radius:50%;top:58px;opacity:0}.mouth-laugh{width:28px;height:20px;border-radius:4px 4px 17px 17px;background:#8c3159;opacity:0;box-shadow:inset 0 5px 0 rgba(255,255,255,.72)}
+.pet-tear{position:absolute;top:34px;width:7px;height:14px;border-radius:50% 50% 65% 35%;background:linear-gradient(145deg,#fff,#77caff);opacity:0;transform:translateZ(15px)}.tear-left{left:25px}.tear-right{right:25px}
+.pet-melt-stream{position:absolute;z-index:2;top:125px;width:22px;height:46px;border-radius:40% 40% 55% 55%;background:linear-gradient(145deg,rgba(255,255,255,.85),var(--pet-b) 42%,var(--pet-c));box-shadow:inset 3px 2px 5px rgba(255,255,255,.65),0 6px 10px rgba(76,103,163,.15);opacity:0;transform:translateZ(19px)}.stream-a{left:46px}.stream-b{left:92px;height:58px;top:116px}.stream-c{right:37px;top:132px;height:36px}
+.pet-touch-dent{position:absolute;left:var(--poke-x,50%);top:var(--poke-y,45%);width:38px;height:28px;border-radius:50%;transform:translate(-50%,-50%) translateZ(48px);background:radial-gradient(ellipse,rgba(109,84,161,.22),rgba(255,255,255,.12) 60%,transparent 74%);filter:blur(3px);opacity:0;pointer-events:none}
+.pet-ornament{position:absolute;pointer-events:none;opacity:0;transform:translateZ(50px)}.ornament-star{right:5px;top:5px;color:#fff8c7;font-size:27px;text-shadow:0 0 14px #fff,0 0 22px #f6d58a}.ornament-crystal{right:-5px;top:22px;width:23px;height:37px;background:linear-gradient(130deg,#fff,#96e3ff 45%,#bd8fff);clip-path:polygon(50% 0,100% 27%,74% 100%,26% 100%,0 27%);filter:drop-shadow(0 0 8px #a8e6ff)}.ornament-aura{inset:-22px;border-radius:50%;background:radial-gradient(ellipse,transparent 42%,var(--pet-glow) 58%,transparent 72%);filter:blur(7px)}
+.pet-cream-puddle{position:absolute;left:22%;right:22%;bottom:21px;height:27px;border-radius:50%;background:radial-gradient(ellipse,rgba(255,255,255,.8),var(--pet-b) 50%,rgba(115,126,189,.28));box-shadow:inset 0 4px 7px rgba(255,255,255,.72),0 7px 12px rgba(65,96,149,.17);opacity:0;transform:scaleX(.55) translateZ(16px);filter:blur(.4px)}
+.pet-shadow-contact{position:absolute;left:32%;right:32%;bottom:14px;height:17px;border-radius:50%;background:rgba(47,73,121,.2);filter:blur(8px);transform:translateZ(-5px)}
+.pet-action-spark,.pet-action-heart{position:absolute;z-index:8;opacity:0;pointer-events:none;text-shadow:0 0 10px white,0 2px 8px rgba(83,124,179,.3)}.spark-one{left:25px;top:57px;font-size:23px;color:#ffe99d}.spark-two{right:30px;top:98px;font-size:18px;color:#fff}.pet-action-heart{right:14px;top:55px;color:#ff84ae;font-size:30px}
+/* Distinct morphology silhouettes: layered rounded lobes, faceted body and CSS cutouts. */
+.pet-character[data-morphology="star"] .pet-body-lobes,.pet-character[data-morphology="cloud"] .pet-body-lobes,.pet-character[data-morphology="flower"] .pet-body-lobes{display:block}
+.pet-character[data-morphology="star"] .pet-body-main{left:47px;top:46px;width:116px;height:115px;border-radius:50%;transform:translateZ(15px);box-shadow:inset 10px 9px 18px rgba(255,255,255,.85),inset -9px -12px 18px rgba(94,88,167,.24),0 13px 18px rgba(74,91,151,.22),0 0 34px var(--pet-glow)}
+.pet-character[data-morphology="star"] .pet-lobe{width:62px;height:103px;left:74px;top:-2px;border-radius:52% 48% 40% 40%;background:radial-gradient(ellipse at 31% 18%,#fff,transparent 36%),linear-gradient(145deg,var(--pet-a),var(--pet-b) 58%,var(--pet-c));box-shadow:inset 7px 8px 14px rgba(255,255,255,.8),inset -7px -8px 12px rgba(89,91,156,.2),0 5px 10px rgba(75,91,144,.15)}
+.pet-character[data-morphology="star"] .pet-face{left:45px;top:64px;transform:translateZ(41px) scale(.92)}.pet-character[data-morphology="star"] .ornament-star{opacity:1}
+.pet-character[data-morphology="cloud"] .pet-body-main{left:38px;top:45px;width:135px;height:121px;border-radius:48%}.pet-character[data-morphology="cloud"] .pet-lobe{width:74px;height:77px;left:69px;top:23px;border-radius:50%;}.pet-character[data-morphology="cloud"] .lobe-1{transform:translate(-38px,13px) translateZ(5px)}.pet-character[data-morphology="cloud"] .lobe-2{transform:translate(1px,-19px) translateZ(8px)}.pet-character[data-morphology="cloud"] .lobe-3{transform:translate(42px,12px) translateZ(6px)}.pet-character[data-morphology="cloud"] .lobe-4{transform:translate(23px,52px) translateZ(5px)}.pet-character[data-morphology="cloud"] .lobe-5{transform:translate(-28px,52px) translateZ(6px)}.pet-character[data-morphology="cloud"] .lobe-6{display:block;left:70px;top:61px;transform:translateZ(10px)}.pet-character[data-morphology="cloud"] .pet-face{left:43px;top:61px;transform:translateZ(42px) scale(.9)}
+.pet-character[data-morphology="heart"] .pet-body-main{border-radius:18% 18% 48% 48% / 16% 16% 70% 70%;clip-path:polygon(50% 100%,7% 57%,3% 34%,12% 14%,30% 5%,50% 23%,70% 5%,88% 14%,97% 34%,93% 57%);transform:translateZ(14px) rotate(0deg) scale(1.04,1.02)}.pet-character[data-morphology="heart"] .pet-face{top:55px}
+.pet-character[data-morphology="flower"] .pet-body-main{left:47px;top:45px;width:116px;height:116px;border-radius:50%;transform:translateZ(15px)}.pet-character[data-morphology="flower"] .pet-lobe{width:66px;height:82px;left:73px;top:8px;border-radius:50% 50% 43% 43%;}.pet-character[data-morphology="flower"] .lobe-1{transform:translateY(-20px) translateZ(4px)}.pet-character[data-morphology="flower"] .lobe-2{transform:rotate(60deg) translateY(-20px) translateZ(6px)}.pet-character[data-morphology="flower"] .lobe-3{transform:rotate(120deg) translateY(-20px) translateZ(8px)}.pet-character[data-morphology="flower"] .lobe-4{transform:rotate(180deg) translateY(-20px) translateZ(8px)}.pet-character[data-morphology="flower"] .lobe-5{transform:rotate(240deg) translateY(-20px) translateZ(6px)}.pet-character[data-morphology="flower"] .lobe-6{display:block;transform:rotate(300deg) translateY(-20px) translateZ(4px)}.pet-character[data-morphology="flower"] .pet-face{left:45px;top:63px;transform:translateZ(42px) scale(.9)}
+.pet-character[data-morphology="crystal"] .pet-body-main{border-radius:34% 42% 39% 44%;clip-path:polygon(50% 0,83% 13%,100% 48%,78% 92%,43% 100%,10% 72%,0 34%,24% 8%);background:linear-gradient(140deg,#fff,var(--pet-a) 25%,var(--pet-b) 58%,var(--pet-c));box-shadow:inset 8px 9px 15px rgba(255,255,255,.86),inset -8px -9px 18px rgba(77,127,181,.25),0 16px 22px rgba(67,114,166,.2),0 0 30px var(--pet-glow)}.pet-character[data-morphology="crystal"] .pet-facet{opacity:.62;filter:none}.pet-character[data-morphology="crystal"] .ornament-crystal{opacity:1}
+.pet-character[data-morphology="moon"] .pet-body-main{border-radius:50%;clip-path:polygon(90% 8%,82% 24%,78% 42%,82% 62%,94% 79%,77% 93%,55% 100%,31% 93%,12% 75%,2% 50%,12% 25%,31% 7%,55% 0,73% 3%);background:linear-gradient(145deg,#fff6d1,#efd18b 56%,#b9a4e9)}.pet-character[data-morphology="moon"] .facet-a{opacity:.55}
+.pet-character[data-morphology="galaxy"] .pet-body-main{background:radial-gradient(circle at 27% 24%,#fff 0 2%,transparent 4%),radial-gradient(circle at 68% 61%,#fff 0 1.5%,transparent 3%),radial-gradient(ellipse at 38% 30%,#f6dcff,transparent 30%),radial-gradient(ellipse at 70% 72%,#7dd5ff,transparent 35%),linear-gradient(135deg,#d2a8ff,#6259b7 58%,#5a9bd3);box-shadow:inset 10px 10px 20px rgba(255,255,255,.65),inset -12px -15px 25px rgba(39,43,103,.35),0 18px 26px rgba(61,59,121,.32),0 0 34px #b6a0ff}.pet-character[data-morphology="galaxy"] .ornament-star{opacity:1}
+.pet-character[data-morphology="rainbow"] .pet-body-main{background:radial-gradient(ellipse at 32% 20%,white,transparent 23%),conic-gradient(from 210deg,#ffa8b8,#ffd99c,#e8f49c,#a6e9d0,#a4d8ff,#c2a8ff,#ffa8b8);box-shadow:inset 10px 10px 20px rgba(255,255,255,.72),inset -12px -15px 22px rgba(98,93,160,.2),0 18px 24px rgba(78,105,168,.24),0 0 30px rgba(255,199,230,.66)}
+.pet-character[data-morphology="mystic"] .pet-body-main{background:radial-gradient(ellipse at 35% 22%,#fff,transparent 28%),linear-gradient(145deg,#f7d4ff,#9d8ce8 54%,#6cc8d2);box-shadow:inset 10px 10px 22px rgba(255,255,255,.8),inset -14px -16px 25px rgba(76,67,149,.28),0 17px 24px rgba(67,79,149,.25),0 0 40px #d6a9ff}.pet-character[data-morphology="mystic"] .ornament-aura{opacity:.8}
+/* Emotion system modifies face geometry rather than an emoji label. */
+.pet-character[data-mood="sleepy"] .eye-lid,.pet-character[data-action="sleep"] .eye-lid{height:28px}.pet-character[data-mood="sleepy"] .mouth-smile,.pet-character[data-action="sleep"] .mouth-smile{opacity:0}.pet-character[data-mood="sleepy"] .mouth-o,.pet-character[data-action="sleep"] .mouth-o{opacity:1;width:13px;height:11px;top:53px}
+.pet-character[data-mood="sad"] .mouth-smile,.pet-character[data-mood="sick"] .mouth-smile,.pet-character[data-mood="tired"] .mouth-smile{opacity:0}.pet-character[data-mood="sad"] .mouth-sad,.pet-character[data-mood="sick"] .mouth-sad,.pet-character[data-mood="tired"] .mouth-sad{opacity:1}.pet-character[data-mood="sad"] .pet-brow,.pet-character[data-mood="sick"] .pet-brow{opacity:.8;top:2px}.pet-character[data-mood="sad"] .tear-left,.pet-character[data-mood="sad"] .tear-right,.pet-character[data-mood="sick"] .tear-left{opacity:.85}
+.pet-character[data-mood="surprised"] .mouth-smile,.pet-character[data-mood="confused"] .mouth-smile{opacity:0}.pet-character[data-mood="surprised"] .mouth-o,.pet-character[data-mood="confused"] .mouth-o{opacity:1}.pet-character[data-mood="surprised"] .pet-eye{transform:scale(1.12)}
+.pet-character[data-mood="shy"] .pet-cheek{opacity:1;filter:blur(0);height:17px}.pet-character[data-mood="shy"] .pet-face{transform:translateZ(34px) rotate(-5deg)}.pet-character[data-mood="shy"] .pet-brow{opacity:.7}
+.pet-character[data-mood="excited"] .mouth-smile{width:31px;height:22px}.pet-character[data-mood="excited"] .pet-cheek{opacity:1}.pet-character[data-mood="hungry"] .pet-eye{transform:scaleY(.84)}.pet-character[data-mood="curious"] .brow-right{opacity:.75;transform:rotate(22deg) translateY(-2px)}
+.pet-character[data-action="poke"] .mouth-smile,.pet-character[data-action="melt"] .mouth-smile{opacity:0}.pet-character[data-action="poke"] .mouth-o,.pet-character[data-action="melt"] .mouth-o{opacity:1}.pet-character[data-action="rub"] .mouth-laugh,.pet-character[data-action="tickle"] .mouth-laugh{opacity:1}.pet-character[data-action="rub"] .mouth-smile,.pet-character[data-action="tickle"] .mouth-smile{opacity:0}.pet-character[data-action="rub"] .pet-cheek,.pet-character[data-action="tickle"] .pet-cheek{opacity:1}
+.pet-character[data-action="jump"] .pet-body-rig,.pet-character[data-action="chase"] .pet-body-rig{animation:pet-jump 850ms cubic-bezier(.28,.8,.35,1)}.pet-character[data-action="wave"] .pet-body-rig{animation:pet-wave 900ms ease-in-out}.pet-character[data-action="hug"] .pet-body-main{animation:pet-hug 1.1s ease-in-out}.pet-character[data-action="heart"] .pet-action-heart{animation:heart-pop 1.2s ease-out}.pet-character[data-action="feed"] .pet-body-main{animation:pet-feed 950ms ease-in-out}.pet-character[data-action="happy"] .pet-body-rig{animation:pet-happy 1.2s ease-in-out}.pet-character[data-action="surprise"] .pet-body-rig{animation:pet-surprise .7s ease-out}.pet-character[data-action="evolve"] .pet-body-main{animation:pet-evolve 2.2s ease-in-out}.pet-character[data-action="evolve"] .ornament-aura{opacity:1;animation:aura-pulse 2.2s ease-in-out}.pet-character[data-action="sleep"] .pet-character{animation-play-state:paused}
+.pet-character.action-poke .pet-touch-dent{animation:touch-dent .72s ease-out}.pet-character.action-poke .pet-body-main{animation:poke-squish .72s cubic-bezier(.22,.8,.35,1)}.pet-character.action-rub .pet-body-main{animation:rub-squish 1.05s ease-in-out}.pet-character.action-melt .pet-body-main{animation:cream-melt 1.55s cubic-bezier(.5,.05,.4,1) forwards}.pet-character.action-melt .pet-body-lobes{animation:lobes-melt 1.5s ease-in forwards}.pet-character.action-melt .pet-melt-stream{opacity:1;animation:stream-drip 1.5s ease-in forwards}.pet-character.action-melt .pet-cream-puddle{opacity:.94;animation:puddle-spread 2.15s ease-in-out forwards}.pet-character.action-melt .pet-face{animation:face-melt 1.5s ease-in-out forwards}.pet-character.action-recovery .pet-body-main{animation:cream-recover 850ms cubic-bezier(.2,.85,.25,1)}.pet-character.action-recovery .pet-cream-puddle{animation:puddle-recover 850ms ease-out forwards}
+.pet-character.is-pressed .pet-body-main{filter:saturate(1.12);transform:translateZ(14px) scale(.96,.92)}
+.pet-character.idle-variant[data-idle="look"] .pet-face{transform:translateZ(34px) rotate(4deg)}.pet-character.idle-variant[data-idle="tilt"] .pet-body-rig{animation:pet-wave 850ms ease-in-out}.pet-character.idle-variant[data-idle="blink"] .eye-lid{height:30px}.pet-character.idle-variant[data-idle="happy"] .pet-cheek{opacity:1}.pet-character.idle-variant[data-idle="bounce"] .pet-body-rig{animation:pet-jump 850ms ease-in-out}
+.pet-character[data-maturity="2"] .pet-body-rig{transform:translate(-50%,-50%) translateZ(18px) scale(1.035)}.pet-character[data-maturity="3"] .pet-body-rig{transform:translate(-50%,-50%) translateZ(18px) scale(1.075)}.pet-character[data-maturity="4"] .pet-body-rig{transform:translate(-50%,-50%) translateZ(18px) scale(1.11)}.pet-character[data-maturity="5"] .pet-body-rig{transform:translate(-50%,-50%) translateZ(18px) scale(1.15)}
+/* Quality, lifecycle and accessibility. */
+.css3d-world[data-quality="low"] .world-stars,.css3d-world[data-quality="low"] .world-crystal{opacity:.22}.css3d-world[data-quality="low"] .pet-body-main{box-shadow:inset 8px 8px 14px rgba(255,255,255,.65),inset -8px -10px 15px rgba(103,111,184,.18),0 12px 18px rgba(77,107,159,.19)}.css3d-world.particles-disabled .ambient-particle{display:none}.css3d-world.particles-disabled .css-particle-canvas{display:none}.css-particle-canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:4}.css-particles{position:absolute;inset:0;z-index:2;pointer-events:none}.ambient-particle{position:absolute;left:var(--p-x);top:var(--p-y);font-style:normal;color:rgba(255,255,255,.85);font-size:12px;text-shadow:0 0 8px white;animation:ambient-float var(--p-duration) ease-in-out var(--p-delay) infinite}.p-1{font-size:16px;color:#fff1c8}.p-2{color:#e8dfff}.p-3{font-size:9px}.p-4{color:#c9f8ff}
+.css3d-light-orb{position:absolute;width:85px;height:85px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.43),rgba(255,255,255,0) 70%);filter:blur(5px);pointer-events:none;z-index:0;animation:orb-float 9s ease-in-out infinite}.orb-one{left:8%;top:18%}.orb-two{right:8%;bottom:18%;animation-delay:-4.5s}
+.css3d-world.scene-hidden *{animation-play-state:paused!important}.css3d-world.reduced-motion *{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.css3d-world.reduced-motion .pet-character{animation:none}
+@keyframes world-breathe{from{transform:scale(1) translate3d(0,0,0)}to{transform:scale(1.06) translate3d(0,-1%,0)}}@keyframes star-drift{from{background-position:0 0,28px 32px}to{background-position:73px 81px,147px 129px}}@keyframes crystal-float{0%,100%{translate:0 0;rotate:0deg}50%{translate:0 -13px;rotate:7deg}}@keyframes planet-float{0%,100%{translate:0 0}50%{translate:8px -13px}}@keyframes bubble-rise{0%,100%{translate:0 0}50%{translate:4px -13px}}@keyframes pet-idle-float{0%,100%{transform:translate3d(var(--drag-x),var(--drag-y),0) rotate(-1deg)}50%{transform:translate3d(var(--drag-x),calc(var(--drag-y) - 5px),0) rotate(1.2deg)}}@keyframes pet-breathe{0%,100%{transform:translateZ(14px) scale(1,1)}50%{transform:translateZ(14px) scale(1.025,.98)}}@keyframes pet-jump{0%,100%{transform:translate(-50%,-50%) translateZ(18px) scale(1,1)}24%{transform:translate(-50%,-58%) translateZ(28px) scale(.94,1.1)}58%{transform:translate(-50%,-49%) translateZ(18px) scale(1.08,.9)}78%{transform:translate(-50%,-51%) translateZ(18px) scale(.98,1.03)}}@keyframes pet-wave{0%,100%{transform:translate(-50%,-50%) translateZ(18px) rotate(0)}30%{transform:translate(-50%,-50%) translateZ(18px) rotate(-7deg)}65%{transform:translate(-50%,-50%) translateZ(18px) rotate(6deg)}}@keyframes pet-hug{0%,100%{transform:translateZ(14px) scale(1)}35%{transform:translateZ(14px) scale(1.12,.9)}68%{transform:translateZ(14px) scale(.96,1.05)}}@keyframes pet-feed{0%,100%{transform:translateZ(14px) scale(1)}45%{transform:translateZ(14px) scale(1.04,.94)}70%{transform:translateZ(14px) scale(.98,1.04)}}@keyframes pet-happy{0%,100%{transform:translate(-50%,-50%) translateZ(18px) translateY(0)}25%,65%{transform:translate(-50%,-50%) translateZ(18px) translateY(-12px) scale(1.03,1.08)}45%,85%{transform:translate(-50%,-50%) translateZ(18px) translateY(0) scale(1.08,.92)}}@keyframes pet-surprise{0%,100%{transform:translate(-50%,-50%) translateZ(18px) scale(1)}25%{transform:translate(-50%,-50%) translateZ(18px) scale(.94,1.08)}50%{transform:translate(-50%,-50%) translateZ(18px) scale(1.04,.97)}}@keyframes poke-squish{0%,100%{transform:translateZ(14px) scale(1);border-radius:46% 54% 51% 49% / 47% 47% 53% 53%}25%{transform:translateZ(14px) scale(.94,.91) skewX(2deg);border-radius:53% 47% 48% 52% / 54% 54% 46% 46%}55%{transform:translateZ(14px) scale(1.06,.96);border-radius:44% 56% 54% 46% / 45% 45% 55% 55%}}@keyframes touch-dent{0%{opacity:0;scale:.3}35%{opacity:.8;scale:1.1}100%{opacity:0;scale:1.7}}@keyframes rub-squish{0%,100%{transform:translateZ(14px) scale(1)}25%{transform:translateZ(14px) scale(1.08,.9) rotate(-2deg)}55%{transform:translateZ(14px) scale(.94,1.05) rotate(2deg)}}@keyframes cream-melt{0%{transform:translateZ(14px) scale(1);border-radius:46% 54% 51% 49% / 47% 47% 53% 53%;filter:saturate(1)}18%{transform:translateZ(14px) translateY(4px) scale(1.06,.92) skewX(-2deg);border-radius:48% 52% 42% 48% / 40% 42% 58% 60%}48%{transform:translateZ(14px) translateY(10px) scale(1.16,.72) skewX(1deg);border-radius:46% 54% 34% 39% / 44% 42% 65% 66%;filter:saturate(1.16)}72%{transform:translateZ(14px) translateY(14px) scale(1.2,.62);border-radius:42% 58% 30% 33% / 54% 46% 60% 65%}100%{transform:translateZ(14px) translateY(10px) scale(1.14,.66);border-radius:48% 52% 32% 36% / 60% 55% 70% 68%}}
+@keyframes lobes-melt{0%,100%{transform:scale(1)}55%{transform:translateY(11px) scale(1.16,.72)}100%{transform:translateY(8px) scale(1.1,.66)}}@keyframes stream-drip{0%{opacity:0;transform:translateY(-3px) scale(.5,.4) translateZ(19px)}40%{opacity:1;transform:translateY(8px) scale(1.05,1.12) translateZ(19px)}100%{opacity:0;transform:translateY(22px) scale(.7,1.25) translateZ(19px)}}@keyframes puddle-spread{0%{opacity:0;transform:scaleX(.3) scaleY(.5) translateZ(16px)}48%{opacity:.95;transform:scaleX(1.3) scaleY(1.1) translateZ(16px)}100%{opacity:.9;transform:scaleX(1.18) scaleY(1) translateZ(16px)}}@keyframes face-melt{0%,100%{transform:translateZ(34px)}55%{transform:translateY(8px) translateZ(34px) scale(.96,.86)}}@keyframes cream-recover{0%{transform:translateZ(14px) translateY(10px) scale(1.14,.66)}38%{transform:translateZ(14px) translateY(4px) scale(.94,.94)}66%{transform:translateZ(14px) translateY(-5px) scale(1.04,1.03)}100%{transform:translateZ(14px) scale(1)}}@keyframes puddle-recover{0%{opacity:.9;transform:scaleX(1.18) translateZ(16px)}100%{opacity:0;transform:scaleX(.15) translateZ(16px)}}@keyframes heart-pop{0%{opacity:0;transform:translateY(20px) scale(.3)}25%{opacity:1;transform:translateY(0) scale(1.2)}100%{opacity:0;transform:translateY(-75px) scale(.75)}}@keyframes aura-pulse{0%,100%{opacity:.2;transform:scale(.8)}50%{opacity:1;transform:scale(1.2)}}@keyframes ambient-float{0%,100%{translate:0 0;opacity:.25}50%{translate:8px -18px;opacity:.85}}@keyframes orb-float{0%,100%{transform:translate3d(0,0,0)}50%{transform:translate3d(15px,-12px,0)}}
+@media(max-width:1120px){.petri-dish-3d{width:92%;height:75%}.pet-character-anchor{transform:translate(-50%,-50%) translateZ(50px) scale(.9)}}
+@media(max-width:900px){.pet-stage{height:clamp(340px,58vw,490px);min-height:340px}.pet-character-anchor{transform:translate(-50%,-50%) translateZ(50px) scale(var(--pet-fit-scale,.68))}.petri-dish-3d{width:min(92%,680px);height:88%}}
+@media(max-width:600px){.pet-stage{height:clamp(310px,92vw,410px);min-height:310px;border-radius:36px}.petri-dish-3d{width:min(94%,560px);height:88%;top:50%}.pet-character-anchor{top:calc(50% + var(--pet-anchor-y, 0px));left:calc(50% + var(--pet-anchor-x, 0px));transform:translate(-50%,-50%) translateZ(50px) scale(var(--pet-fit-scale,.62))}.dish-glass-wall{border-width:9px}.stage-topline{top:12px;left:13px;right:13px}.glass-tag,.pet-level-tag{font-size:8px;padding:6px 8px}.scene-caption{bottom:12px}.scene-caption span:first-child{font-size:12px}.scene-hint{font-size:8px}.world-crystal{transform:scale(.75)}.world-planet{width:42px;height:42px}}
+@media(max-width:380px){.pet-character-anchor{transform:translate(-50%,-50%) translateZ(50px) scale(var(--pet-fit-scale,.58))}.pet-stage{height:320px}.petri-dish-3d{width:min(96%,540px)}}
+@media(hover:none){.pet-character{cursor:pointer}}
+@media(prefers-reduced-motion:reduce){.world-stars,.world-crystal,.dish-bubble,.pet-character,.pet-body-main,.ambient-particle,.world-planet,.world-nebula{animation:none!important;transition:none!important}}
+
+
+/* PetriBio Lab 5.0 — full-workspace centered stage. The side rail floats in a reserved safe lane. */
+:root {
+  --pbl-sidebar-wide: 236px;
+  --pbl-right-rail: 252px;
+  --pbl-rail-safe-gap: 18px;
+  --pbl-safe-lane-cutout: 540px;
+  --pbl-safe-bottom: max(14px, env(safe-area-inset-bottom));
+}
+html, body { min-height: 100%; }
+body { min-height: 100dvh; overflow-x: clip; }
+.app-shell {
+  width: 100%; max-width: none; min-height: 100dvh;
+  display: grid; grid-template-columns: var(--pbl-sidebar-wide) minmax(0, 1fr);
+  overflow: clip;
+}
+.sidebar { position: sticky; top: 0; height: 100dvh; min-width: 0; }
+.app-main { width: 100%; min-width: 0; min-height: 100dvh; display: flex; flex-direction: column; }
+.topbar {
+  flex: 0 0 auto; width: 100%; min-width: 0; min-height: 86px; height: auto;
+  position: relative; top: auto; padding: 13px clamp(16px, 2vw, 30px);
+}
+.page-container {
+  width: 100%; min-width: 0; flex: 1 0 auto;
+  padding: 22px clamp(16px, 2.1vw, 34px) 42px;
+}
+.page-view { width: 100%; max-width: none; min-width: 0; margin-inline: auto; }
+.home-grid {
+  display: block; width: 100%; min-width: 0; min-height: 0;
+  position: relative; isolation: isolate;
+}
+.stage-column {
+  display: flex; flex-direction: column; align-items: center;
+  width: 100%; min-width: 0; margin: 0; padding: 0;
+}
+.stage-heading, .pet-stage-wrap {
+  width: 100%; min-width: 0; max-width: none; margin-inline: auto;
+}
+.stage-heading {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 14px; margin: 0 auto 12px; padding-inline: 4px;
+}
+.pet-stage-wrap { padding: 0; display: grid; place-items: center; }
+.pet-stage {
+  position: relative; display: grid; place-items: center;
+  width: 100%; height: clamp(390px, 51vh, 570px); min-height: 360px; max-height: 590px;
+  margin-inline: auto; overflow: hidden; isolation: isolate;
+  border-radius: 42% 42% 34% 34% / 28% 28% 23% 23%;
+}
+#cssPetriScene, #cssPetriScene > .css3d-world {
+  position: absolute; inset: 0; width: 100%; height: 100%; min-width: 0; min-height: 0;
+}
+/* Dish and pet share one coordinate system. The 540px cut-out reserves a full rail + 18px on both sides. */
+.petri-dish-3d {
+  left: 50%; top: 50%; width: min(88%, calc(100% - var(--pbl-safe-lane-cutout)), 820px); height: 88%;
+  transform: translate(-50%, -50%); transform-style: preserve-3d;
+}
+.pet-character-anchor {
+  left: calc(50% + var(--pet-anchor-x, 0px)); top: calc(50% + var(--pet-anchor-y, 0px));
+  transform: translate(-50%, -50%) translateZ(50px) scale(var(--pet-fit-scale, .62));
+}
+.pet-body-rig { left: 50%; top: 50%; }
+.feed-control-row {
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(210px, 300px) minmax(0, 1fr);
+  align-items: center; gap: 10px; width: min(100%, calc(100% - var(--pbl-safe-lane-cutout)), 840px);
+  margin: -4px auto 0; padding-inline: 8px; position: relative; z-index: 4;
+}
+.action-panel { width: min(100%, calc(100% - var(--pbl-safe-lane-cutout)), 840px); margin: 16px auto 0; }
+/* Floating status/game rail is excluded from stage centering and cannot overlap the reserved play lane. */
+.right-column {
+  position: absolute; z-index: 8; top: 76px; right: 0;
+  width: var(--pbl-right-rail); max-width: var(--pbl-right-rail); min-width: 0;
+  display: grid; grid-template-columns: minmax(0, 1fr); gap: 13px;
+  max-height: calc(100dvh - 130px); overflow: auto; overscroll-behavior: contain;
+  scrollbar-width: thin; padding: 0 2px 8px 0;
+}
+.right-column .panel { min-width: 0; padding: 15px; border-radius: 22px; }
+.right-column .panel-title h2 { font-size: 14px; }
+.right-column .panel-title small { font-size: 9px; }
+.right-column .quick-game { min-width: 0; }
+.right-column .mini-quest { display: block; }
+
+@media (min-width: 1600px) {
+  :root { --pbl-right-rail: 276px; --pbl-safe-lane-cutout: 588px; }
+  .home-grid { max-width: 1760px; margin-inline: auto; }
+  .right-column { top: 78px; gap: 16px; }
+  .right-column .panel { padding: 17px; }
+  .pet-stage { height: clamp(480px, 54vh, 610px); }
+  .petri-dish-3d { width: min(88%, calc(100% - var(--pbl-safe-lane-cutout)), 860px); height: 88%; }
+  .feed-control-row, .action-panel { width: min(100%, calc(100% - var(--pbl-safe-lane-cutout)), 880px); }
+}
+/* Intermediate and tablet screens move the side rail below the play area instead of covering it. */
+@media (max-width: 1363px) {
+  .home-grid { display: block; }
+  .petri-dish-3d { width: min(88%, 820px); height: 88%; }
+  .feed-control-row, .action-panel { width: min(100%, 920px); }
+  .right-column {
+    position: relative; inset: auto; width: min(100%, 920px); max-width: none;
+    max-height: none; overflow: visible; margin: 20px auto 0;
+    grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 0;
+  }
+  .right-column .pet-status-panel { grid-column: 1 / -1; }
+}
+@media (max-width: 980px) {
+  .app-shell { grid-template-columns: minmax(0, 1fr); }
+  .sidebar { position: fixed; left: 0; top: 0; bottom: 0; height: 100dvh; }
+  .topbar { min-height: 82px; }
+  .page-container { padding: 18px 18px 38px; }
+  .right-column { margin-top: 16px; }
+}
+@media (max-width: 760px) {
+  :root { --pbl-content-max: 100%; }
+  .topbar { min-height: 72px; height: 72px; padding: 7px 11px; gap: 7px; }
+  .page-container { padding: 12px 12px calc(94px + env(safe-area-inset-bottom)); }
+  .home-grid { display: flex; flex-direction: column; align-items: stretch; gap: 0; }
+  .stage-column { width: 100%; }
+  .stage-heading { width: 100%; margin-bottom: 9px; }
+  .pet-stage-wrap { width: 100%; padding: 0; }
+  .pet-stage {
+    width: 100%; height: clamp(320px, 96vw, 455px); min-height: 310px; max-height: 455px;
+    border-radius: 35px; overflow: hidden;
+  }
+  .petri-dish-3d { width: min(94%, 560px); height: 88%; top: 50%; }
+  .pet-character-anchor { top: calc(50% + var(--pet-anchor-y, 0px)); left: calc(50% + var(--pet-anchor-x, 0px)); transform: translate(-50%, -50%) translateZ(50px) scale(var(--pet-fit-scale, .62)); }
+  .feed-control-row {
+    width: 100%; grid-template-columns: minmax(0, 1fr) minmax(168px, 220px) minmax(0, 1fr);
+    gap: 5px; margin: -4px auto 0; padding-inline: 0;
+  }
+  .action-panel { width: 100%; margin-top: 12px; }
+  .right-column { width: 100%; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); margin-top: 14px; }
+  .right-column .pet-status-panel { grid-column: 1 / -1; }
+  .right-column .mini-quest { display: block; }
+  .bottom-nav { bottom: max(8px, env(safe-area-inset-bottom)); padding-bottom: max(5px, env(safe-area-inset-bottom)); }
+}
+@media (max-width: 390px) {
+  .pet-stage { height: 330px; }
+  .petri-dish-3d { width: min(96%, 540px); }
+  .right-column { grid-template-columns: minmax(0, 1fr); }
+  .right-column .pet-status-panel { grid-column: auto; }
+  .feed-control-row { grid-template-columns: minmax(0, 1fr) minmax(164px, 196px) minmax(0, 1fr); }
+}
+@media (max-width: 350px) {
+  .feed-side-note { font-size: 7px; }
+  .feed-button { padding-inline: 7px; }
+  .petri-dish-3d { width: min(98%, 540px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pet-character-anchor { transform: translate(-50%, -50%) translateZ(50px) scale(var(--pet-fit-scale, .62)); }
+}
+
+</style>
+</head>
+<body>
+<div class="app-shell">
+  <aside class="sidebar" id="sidebar">
+    <div class="brand-lockup"><div class="brand-mark">⚗</div><div><strong>PetriBio Lab</strong><small>VERSION 5.0</small></div></div>
+    <nav class="side-nav" aria-label="Điều hướng chính">
+      <button class="nav-item active" data-nav="home"><span>⌂</span>Trang chủ</button>
+      <button class="nav-item" data-nav="friends"><span>♧</span>Bạn bè<i class="nav-dot"></i></button>
+      <button class="nav-item" data-nav="explore"><span>◉</span>Khám phá</button>
+      <button class="nav-item" data-nav="learning"><span>▤</span>Học tập</button>
+      <button class="nav-item" data-nav="store"><span>▣</span>Cửa hàng</button>
+      <button class="nav-item" data-nav="collection"><span>◈</span>Bộ sưu tập</button>
+      <button class="nav-item" data-nav="achievements"><span>♜</span>Thành tựu</button>
+      <button class="nav-item" data-nav="settings"><span>⚙</span>Cài đặt</button>
+      <button class="nav-item" data-nav="more"><span>•••</span>Thêm</button>
+    </nav>
+    <div class="sidebar-bottom"><div class="cloud-pill" id="cloudPill"><span class="status-dot"></span><span>Chế độ demo</span></div><small>PetriBio Lab · Cozy Evolution</small></div>
+  </aside>
+
+  <div class="app-main">
+    <header class="topbar">
+      <div class="player-card">
+        <div class="player-avatar">🧫</div>
+        <div class="player-meta"><div class="player-name" id="playerName">Nhà sinh học trẻ</div><div class="level-line"><b id="playerLevel">Lv. 1</b><div class="xp-track"><i id="xpBar" style="width:0%"></i></div><small id="xpText">EXP 0 / 100</small></div></div>
+      </div>
+      <div class="top-resources"><div class="resource-chip"><span class="resource-icon droplet">◆</span><strong id="glucoseValue">30</strong><button data-nav="store" aria-label="Mua Glucose">＋</button></div><div class="resource-chip"><span class="resource-icon coin">★</span><strong id="coinValue">100</strong><button data-nav="store" aria-label="Cửa hàng">＋</button></div></div>
+      <div class="top-actions"><button class="round-icon" id="notificationBtn" title="Thông báo">♧<i class="notification-dot"></i></button><button class="round-icon" id="messageBtn" title="Tin nhắn">✉</button><button class="round-icon" id="fullscreenBtn" title="Toàn màn hình">⛶</button><button class="mobile-menu" id="mobileMenuBtn" aria-label="Mở menu">☰</button></div>
+    </header>
+
+    <main class="page-container">
+      <section class="page-view" id="homeView">
+        <div class="home-grid">
+          <section class="stage-column">
+            <div class="stage-heading"><div><div class="eyebrow">KHU VỰC NUÔI CẤY CỦA BẠN</div><h1>Đĩa Petri của <span id="petNameHeading">Mây</span></h1></div><span class="live-badge"><i></i> ĐANG HOẠT ĐỘNG</span></div>
+            <div class="pet-stage-wrap">
+              <div class="pet-stage" id="petStage">
+                <div id="cssPetriScene" role="application" aria-label="Thế giới Petri 3D tương tác"></div>
+                <div class="stage-topline"><span class="glass-tag">✦ MÔI TRƯỜNG NUÔI CẤY</span><span class="pet-level-tag" id="petStageTag">PET LEVEL 1</span></div>
+                <div class="thought-bubble" id="thoughtBubble">♡</div>
+                <div class="scene-caption"><span id="petMoodLabel">Mây đang vui vẻ</span><span class="scene-hint">Chạm nấm men để tương tác · Chạm 2 lần để làm tan chảy</span></div>
+              </div>
+            </div>
+            <div class="feed-control-row">
+              <div class="feed-side-note"><span class="mini-spark">✦</span><span id="feedExpNote">+10 EXP mỗi lần nuôi</span></div>
+              <button class="feed-button" id="feedBtn"><span class="feed-drop">◈</span><span><b>Nhỏ Glucose</b><small id="feedButtonSub">Nuôi dưỡng nấm men</small></span><span class="feed-arrow">➜</span></button>
+              <div class="feed-side-note right"><span>⏱</span><span id="cooldownLabel">Sẵn sàng</span></div>
+            </div>
+            <div class="action-panel"><div class="action-panel-title"><span>TƯƠNG TÁC VỚI MÂY</span><small>Chạm để xem phản ứng 3D</small></div><div class="action-strip">
+              <button class="pet-action" data-action="wave"><span>👋</span><b>Chào</b></button>
+              <button class="pet-action" data-action="poke"><span>☝️</span><b>Chạm nhẹ</b></button>
+              <button class="pet-action" data-action="tickle"><span>🪶</span><b>Cù lét</b></button>
+              <button class="pet-action" data-action="hug"><span>🫶</span><b>Ôm</b></button>
+              <button class="pet-action" data-action="jump"><span>♫</span><b>Nhảy</b></button>
+              <button class="pet-action" data-action="heart"><span>💗</span><b>Gửi tim</b></button>
+              <button class="pet-action" data-action="chase"><span>🏃</span><b>Đuổi bắt</b></button>
+            </div><div class="action-feedback" id="actionFeedback" aria-live="polite">Mây đang chờ bạn ghé thăm.</div></div>
+          </section>
+
+          <aside class="right-column">
+            <section class="panel pet-status-panel">
+              <div class="panel-heading"><div class="panel-title"><span class="panel-icon">🧪</span><div><h2>Nấm men của bạn</h2><small id="petSpecies">Saccharomyces · Mây</small></div></div><button class="help-button" title="Thông tin nấm men" id="petHelpBtn">?</button></div>
+              <div class="evolution-block"><div class="evolution-title">Pet Level <b id="petLevelValue">1</b><span class="morphology-chip" id="petMorphologyName">Classic Yeast</span></div><div class="xp-track pet-xp-track"><i id="petXpBar" style="width:0%"></i></div><div class="evolution-progress-meta"><small id="petXpText">EXP 0 / 100</small><span id="petNextReward">Mốc tiếp theo: Star Yeast</span></div><small id="evolutionHint">Nuôi dưỡng và khám phá để phát triển lâu dài.</small></div>
+              <div class="mood-row"><b>Trạng thái</b><span class="mood-chip" id="moodChip">😊 Vui vẻ</span></div>
+              <div class="stat-list">
+                <div class="stat-item"><span class="stat-emoji energy">ϟ</span><div class="stat-main"><div class="stat-label"><b>Năng lượng</b><strong id="energyValue">85%</strong></div><div class="meter"><i id="energyBar" class="energy-fill" style="width:85%"></i></div></div></div>
+                <div class="stat-item"><span class="stat-emoji health">♥</span><div class="stat-main"><div class="stat-label"><b>Sức khỏe</b><strong id="healthValue">100%</strong></div><div class="meter"><i id="healthBar" class="health-fill" style="width:100%"></i></div></div></div>
+                <div class="stat-item"><span class="stat-emoji fullness">◉</span><div class="stat-main"><div class="stat-label"><b>Độ no</b><strong id="fullnessValue">78%</strong></div><div class="meter"><i id="fullnessBar" class="fullness-fill" style="width:78%"></i></div></div></div>
+              </div>
+              <div class="care-footer"><span>⏳ <b id="careTimer">Vừa được chăm sóc</b></span><button id="wakeBtn" class="text-button" hidden>Đánh thức sớm</button></div>
+            </section>
+
+            <section class="panel quick-panel"><div class="panel-heading"><div class="panel-title"><span class="panel-icon">🎮</span><div><h2>Trò chơi nhanh</h2><small>Chơi để nhận EXP và vật phẩm</small></div></div><button class="text-button" data-nav="explore">Tất cả</button></div>
+              <button class="quick-game" data-game="runner"><span class="game-art runner-art">🏃</span><span><b>Chạy khám phá</b><small>Thu thập vật phẩm</small></span><i>▶</i></button>
+              <button class="quick-game" data-game="hide"><span class="game-art hide-art">🍄</span><span><b>Trốn tìm</b><small>Tìm bạn trong Petri</small></span><i>▶</i></button>
+              <button class="quick-game" data-nav="learning"><span class="game-art quiz-art">📖</span><span><b>Quiz Sinh học</b><small>Thử thách kiến thức</small></span><i>▶</i></button>
+            </section>
+            <section class="panel mini-quest"><div class="panel-heading"><div class="panel-title"><span class="panel-icon">🎯</span><div><h2>Nhiệm vụ hôm nay</h2><small>Tiến trình chăm sóc</small></div></div></div><div class="quest-line"><span>Cho ăn 3 lần</span><b id="dailyFeedProgress">0 / 3</b></div><div class="meter"><i id="dailyFeedBar" class="quest-fill" style="width:0%"></i></div><div class="quest-reward">Phần thưởng: <b>+20 EXP</b></div></section>
+          </aside>
+        </div>
+      </section>
+
+      <section class="page-view dynamic-page" id="dynamicView" hidden><div id="dynamicContent"></div></section>
+    </main>
+    <nav class="bottom-nav" aria-label="Điều hướng điện thoại">
+      <button class="active" data-nav="home"><span>⌂</span><small>Nhà</small></button><button data-nav="friends"><span>♧</span><small>Bạn bè</small></button><button data-nav="explore"><span>◉</span><small>Khám phá</small></button><button data-nav="store"><span>▣</span><small>Cửa hàng</small></button><button data-nav="more"><span>•••</span><small>Thêm</small></button>
+    </nav>
+  </div>
+</div>
+<div class="toast-stack" id="toastStack" aria-live="polite"></div>
+<div class="modal-backdrop" id="modalBackdrop" hidden><div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><button class="modal-close" id="modalClose" aria-label="Đóng">×</button><div id="modalContent"></div></div></div>
+
+<script>
+/* ===== src/config.js ===== */
+(function () {
+  'use strict';
+  window.PetriConfig = Object.freeze({
+    appName: 'PetriBio Lab',
+    version: '5.0.0',
+    renderer: 'css3d-dom-primary',
+    supabaseCdn: 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js',
+    stateKey: 'petribio-lab-5.0-guest-v2',
+    supabaseKey: 'petribio-lab-5.0-supabase-config'
+  });
+})();
+
+
+/* ===== src/state.js ===== */
+(function () {
+  'use strict';
+  const HOUR = 60 * 60 * 1000;
+  const STARTER_REWARDS = Object.freeze({ glucose: 30, coins: 100, playerLevel: 1, petLevel: 1, exp: 0, petExp: 0 });
+  const MORPHOLOGIES = Object.freeze([
+    { id: 'classic', name: 'Classic Yeast', vi: 'Nấm men cổ điển', description: 'Hình thái tròn mềm mại nguyên bản.', rarity: 'Common', icon: '🫧', unlock: 'Mặc định', test: () => true, color: [0.72, 0.66, 0.96] },
+    { id: 'star', name: 'Star Yeast', vi: 'Nấm men ngôi sao', description: 'Silhouette ngôi sao năm cánh bo tròn, phát sáng khi vui.', rarity: 'Rare', icon: '⭐', unlock: 'Đạt Player Level 5', test: (s) => s.player.level >= 5, color: [1, 0.78, 0.54] },
+    { id: 'crystal', name: 'Crystal Yeast', vi: 'Nấm men pha lê', description: 'Các mặt cắt tinh thể phản chiếu ánh sáng.', rarity: 'Epic', icon: '💎', unlock: 'Đạt Pet Level 8', test: (s) => s.pet.level >= 8, color: [0.58, 0.83, 1] },
+    { id: 'cloud', name: 'Cloud Yeast', vi: 'Nấm men mây', description: 'Thân bồng bềnh với các múi mây mềm.', rarity: 'Uncommon', icon: '☁️', unlock: 'Cho ăn thành công 15 lần', test: (s) => s.pet.totalFeeds >= 15, color: [0.88, 0.91, 1] },
+    { id: 'heart', name: 'Heart Yeast', vi: 'Nấm men trái tim', description: 'Hình thái trái tim ấm áp, má hồng nổi bật.', rarity: 'Rare', icon: '💗', unlock: 'Đạt Player Level 3', test: (s) => s.player.level >= 3, color: [1, 0.55, 0.72] },
+    { id: 'flower', name: 'Flower Yeast', vi: 'Nấm men hoa', description: 'Cánh hoa tròn tạo thành dáng hoa 3D.', rarity: 'Epic', icon: '🌸', unlock: 'Trả lời đúng 10 câu Sinh học', test: (s) => s.pet.quizCorrect >= 10, color: [1, 0.68, 0.82] },
+    { id: 'moon', name: 'Moon Yeast', vi: 'Nấm men mặt trăng', description: 'Hình thái trăng khuyết dịu nhẹ.', rarity: 'Epic', icon: '🌙', unlock: 'Đạt Player Level 15', test: (s) => s.player.level >= 15, color: [0.78, 0.77, 1] },
+    { id: 'galaxy', name: 'Galaxy Yeast', vi: 'Nấm men thiên hà', description: 'Hào quang tinh vân và bụi sao xoay quanh.', rarity: 'Legendary', icon: '🌌', unlock: 'Đạt Player Level 25', test: (s) => s.player.level >= 25, color: [0.62, 0.45, 0.96] },
+    { id: 'rainbow', name: 'Rainbow Yeast', vi: 'Nấm men cầu vồng', description: 'Bề mặt chuyển sắc nhiều dải màu.', rarity: 'Legendary', icon: '🌈', unlock: 'Cho ăn thành công 50 lần', test: (s) => s.pet.totalFeeds >= 50, color: [0.96, 0.66, 0.81] },
+    { id: 'mystic', name: 'Mystic Yeast', vi: 'Nấm men bí ẩn', description: 'Hình thái huyền bí dành cho nhà sinh học kỳ cựu.', rarity: 'Mythic', icon: '🔮', unlock: 'Player Level 50 và đúng 25 câu', test: (s) => s.player.level >= 50 && s.pet.quizCorrect >= 25, color: [0.55, 0.48, 0.96] }
+  ]);
+  const DEFAULT_STATE = {
+    schemaVersion: 2,
+    identity: { mode: 'guest', userId: null },
+    player: {
+      name: 'Nhà sinh học trẻ', username: 'guest', level: STARTER_REWARDS.playerLevel,
+      xp: STARTER_REWARDS.exp, xpToNext: 100, glucose: STARTER_REWARDS.glucose, coins: STARTER_REWARDS.coins
+    },
+    pet: {
+      name: 'Mây', level: STARTER_REWARDS.petLevel, xp: STARTER_REWARDS.petExp, xpToNext: 100,
+      energy: 100, health: 100, fullness: 100, lastFedAt: Date.now(), feedCountThisLevel: 0, nextFeedAt: 0,
+      sleepEnabled: true, sleepStartHour: 23, sleepEndHour: 6, wakeEarlyUntil: 0,
+      remindersEnabled: false, theme: 'theme-lab', morphology: 'classic', ownedMorphologies: ['classic'],
+      happiness: 92, totalFeeds: 0, quizCorrect: 0, quizAttempts: 0, owned: ['theme-lab', 'sparkle-basic']
+    },
+    progress: { visited: false, dailyFeeds: 0, dailyQuiz: 0, interactions: 0, bestStreak: 0 },
+    settings: { sound: true, reducedMotion: false, particles: true, quality: 'auto' },
+    achievements: []
+  };
+
+  function clone(value) { return JSON.parse(JSON.stringify(value)); }
+  function createFreshState(displayName) {
+    const fresh = clone(DEFAULT_STATE);
+    fresh.player.name = String(displayName || 'Nhà sinh học trẻ').trim().slice(0, 32) || 'Nhà sinh học trẻ';
+    fresh.pet.lastFedAt = Date.now();
+    return fresh;
+  }
+  function load() {
+    try {
+      const raw = localStorage.getItem(window.PetriConfig.stateKey);
+      if (!raw) return createFreshState();
+      const saved = JSON.parse(raw);
+      if (!saved || saved.schemaVersion !== 2 || !saved.identity || saved.identity.mode !== 'guest') return createFreshState();
+      return {
+        ...clone(DEFAULT_STATE), ...saved,
+        identity: { ...DEFAULT_STATE.identity, ...(saved.identity || {}) },
+        player: { ...DEFAULT_STATE.player, ...(saved.player || {}) },
+        pet: { ...DEFAULT_STATE.pet, ...(saved.pet || {}) },
+        progress: { ...DEFAULT_STATE.progress, ...(saved.progress || {}) },
+        settings: { ...DEFAULT_STATE.settings, ...(saved.settings || {}) },
+        achievements: Array.isArray(saved.achievements) ? saved.achievements : []
+      };
+    } catch (_) { return createFreshState(); }
+  }
+  function save(state) {
+    if (state.identity && state.identity.mode === 'cloud') return true;
+    try { localStorage.setItem(window.PetriConfig.stateKey, JSON.stringify(state)); return true; }
+    catch (_) { return false; }
+  }
+  function xpRequirement(level, kind) {
+    const base = kind === 'pet' ? 100 : 100;
+    const slope = kind === 'pet' ? 45 : 50;
+    return base + Math.max(0, Number(level) - 1) * slope;
+  }
+  function grantXP(track, amount, kind) {
+    track.xp = Math.max(0, Number(track.xp) || 0) + Math.max(0, Number(amount) || 0);
+    let levels = 0;
+    while (track.xp >= track.xpToNext) {
+      track.xp -= track.xpToNext;
+      track.level += 1;
+      track.xpToNext = xpRequirement(track.level, kind);
+      levels += 1;
+      if (levels > 100) break;
+    }
+    return levels;
+  }
+  function overlap(a0, a1, b0, b1) { return Math.max(0, Math.min(a1, b1) - Math.max(a0, b0)); }
+  function activeMillisecondsSince(lastFedAt, now, pet) {
+    const start = Number(lastFedAt) || now;
+    if (now <= start) return 0;
+    const total = now - start;
+    if (!pet.sleepEnabled || pet.sleepStartHour === pet.sleepEndHour) return total;
+    let asleep = 0;
+    const startDate = new Date(start);
+    const endDate = new Date(now);
+    const day = new Date(startDate.getFullYear(), startDate.getMonth(), startDate.getDate() - 1);
+    const lastDay = new Date(endDate.getFullYear(), endDate.getMonth(), endDate.getDate());
+    while (day <= lastDay) {
+      const sleepStart = new Date(day.getFullYear(), day.getMonth(), day.getDate(), pet.sleepStartHour, 0, 0, 0);
+      const sleepEndDay = new Date(day.getFullYear(), day.getMonth(), day.getDate() + (pet.sleepStartHour > pet.sleepEndHour ? 1 : 0));
+      const sleepEnd = new Date(sleepEndDay.getFullYear(), sleepEndDay.getMonth(), sleepEndDay.getDate(), pet.sleepEndHour, 0, 0, 0);
+      let asleepWindow = overlap(start, now, sleepStart.getTime(), sleepEnd.getTime());
+      if (pet.wakeEarlyUntil) {
+        const wakeUntil = Number(pet.wakeEarlyUntil);
+        const wakeStart = wakeUntil - 30 * 60 * 1000;
+        asleepWindow -= overlap(start, now, wakeStart, wakeUntil);
+      }
+      asleep += Math.max(0, asleepWindow);
+      day.setDate(day.getDate() + 1);
+    }
+    return Math.max(0, total - asleep);
+  }
+  function derive(state, now) {
+    const p = state.pet;
+    const activeHours = activeMillisecondsSince(p.lastFedAt, now, p) / HOUR;
+    const energy = Math.max(8, Math.min(100, p.energy - Math.max(0, activeHours - 8) * 2.8));
+    const health = Math.max(20, Math.min(100, p.health - Math.max(0, activeHours - 16) * 2.1));
+    const fullness = Math.max(0, Math.min(100, p.fullness - activeHours * 2.2));
+    const localHour = new Date(now).getHours();
+    const inSleepWindow = p.sleepEnabled && (p.sleepStartHour > p.sleepEndHour
+      ? localHour >= p.sleepStartHour || localHour < p.sleepEndHour
+      : localHour >= p.sleepStartHour && localHour < p.sleepEndHour);
+    const awakeEarly = Number(p.wakeEarlyUntil) > now;
+    const asleep = inSleepWindow && !awakeEarly;
+    let mood = 'Vui vẻ';
+    if (activeHours >= 24 || health < 35) mood = 'Nguy cấp';
+    else if (activeHours >= 16 || health < 65) mood = 'Mệt mỏi';
+    else if (activeHours >= 8 || fullness < 25) mood = 'Đói';
+    else if (asleep) mood = 'Buồn ngủ';
+    else if (energy < 30) mood = 'Uể oải';
+    return { activeHours, energy, health, fullness, mood, asleep, awakeEarly };
+  }
+  function formatDuration(ms) {
+    const seconds = Math.max(0, Math.ceil(ms / 1000));
+    const minutes = Math.floor(seconds / 60);
+    const rest = seconds % 60;
+    return minutes > 0 ? `${minutes}:${String(rest).padStart(2, '0')}` : `${rest}s`;
+  }
+  function feed(state, now) {
+    const p = state.pet;
+    const wait = Math.max(0, Number(p.nextFeedAt || 0) - now);
+    if (state.player.glucose < 1) return { ok: false, reason: 'no-glucose' };
+    if (wait > 0) return { ok: false, reason: 'cooldown', wait };
+    const d = derive(state, now);
+    state.player.glucose -= 1;
+    const playerLevels = grantXP(state.player, 10, 'player');
+    const petLevels = grantXP(p, 10, 'pet');
+    p.energy = Math.min(100, d.energy + 8);
+    p.health = Math.min(100, d.health + 2);
+    p.fullness = Math.min(100, d.fullness + 18);
+    p.lastFedAt = now;
+    p.totalFeeds += 1;
+    p.happiness = Math.min(100, p.happiness + 3);
+    p.feedCountThisLevel += 1;
+    state.progress.dailyFeeds += 1;
+    if (petLevels > 0) {
+      p.feedCountThisLevel = 0;
+      p.nextFeedAt = 0;
+    } else {
+      p.nextFeedAt = now + p.feedCountThisLevel * 5000;
+    }
+    unlockAchievements(state);
+    syncMorphologyUnlocks(state);
+    save(state);
+    return { ok: true, leveled: playerLevels > 0 || petLevels > 0, playerLeveled: playerLevels > 0, petLeveled: petLevels > 0, exp: 10, playerLevels, petLevels, nextCooldown: petLevels > 0 ? 0 : p.feedCountThisLevel * 5000 };
+  }
+  function unlockAchievements(state) {
+    if (state.pet.totalFeeds >= 1 && !state.achievements.includes('first-feed')) state.achievements.push('first-feed');
+    if (state.pet.quizCorrect >= 10 && !state.achievements.includes('young-biologist')) state.achievements.push('young-biologist');
+    if (state.pet.totalFeeds >= 50 && !state.achievements.includes('care-master')) state.achievements.push('care-master');
+  }
+  function canUnlockMorphology(state, id) {
+    const item = MORPHOLOGIES.find((entry) => entry.id === id);
+    return !!item && item.test(state);
+  }
+  function syncMorphologyUnlocks(state) {
+    state.pet.ownedMorphologies = Array.isArray(state.pet.ownedMorphologies) ? state.pet.ownedMorphologies : ['classic'];
+    MORPHOLOGIES.forEach((item) => {
+      if (item.test(state) && !state.pet.ownedMorphologies.includes(item.id)) state.pet.ownedMorphologies.push(item.id);
+    });
+    if (!state.pet.ownedMorphologies.includes('classic')) state.pet.ownedMorphologies.unshift('classic');
+  }
+  function unlockMorphology(state, id) {
+    const item = MORPHOLOGIES.find((entry) => entry.id === id);
+    if (!item) return { ok: false, reason: 'not-found' };
+    syncMorphologyUnlocks(state);
+    if (state.pet.ownedMorphologies.includes(id)) return { ok: true, alreadyOwned: true };
+    if (!canUnlockMorphology(state, id)) return { ok: false, reason: 'requirements', item };
+    state.pet.ownedMorphologies.push(id);
+    save(state);
+    return { ok: true, item };
+  }
+  function equipMorphology(state, id) {
+    syncMorphologyUnlocks(state);
+    if (!state.pet.ownedMorphologies.includes(id)) return { ok: false, reason: 'locked' };
+    state.pet.morphology = id;
+    save(state);
+    return { ok: true };
+  }
+  function interact(state, action) {
+    state.progress.interactions += 1;
+    state.pet.happiness = Math.min(100, state.pet.happiness + (action === 'hug' ? 5 : 2));
+    if (state.progress.interactions >= 1 && !state.achievements.includes('first-hello')) state.achievements.push('first-hello');
+    save(state);
+  }
+  function submitAnswer(state, correct) {
+    state.pet.quizAttempts += 1;
+    state.progress.dailyQuiz += 1;
+    if (correct) {
+      state.pet.quizCorrect += 1;
+      grantXP(state.player, 25, 'player');
+      state.player.coins += 3;
+    }
+    unlockAchievements(state);
+    syncMorphologyUnlocks(state);
+    save(state);
+  }
+  function purchase(state, item) {
+    if (state.pet.owned.includes(item.id)) {
+      if (item.type === 'theme') state.pet.theme = item.id;
+      save(state); return { ok: true, equipped: true };
+    }
+    if (state.player.coins < item.price) return { ok: false, reason: 'coins' };
+    state.player.coins -= item.price;
+    state.pet.owned.push(item.id);
+    if (item.type === 'theme') state.pet.theme = item.id;
+    save(state); return { ok: true, equipped: false };
+  }
+  function wake(state, now) {
+    state.pet.wakeEarlyUntil = now + 30 * 60 * 1000;
+    save(state);
+  }
+  function setSleep(state, enabled, start, end) {
+    state.pet.sleepEnabled = !!enabled;
+    state.pet.sleepStartHour = Number(start);
+    state.pet.sleepEndHour = Number(end);
+    save(state);
+  }
+  window.PetriState = {
+    DEFAULT_STATE, STARTER_REWARDS, MORPHOLOGIES, createFreshState, load, save, derive, feed,
+    formatDuration, interact, submitAnswer, purchase, wake, setSleep, unlockAchievements,
+    activeMillisecondsSince, xpRequirement, grantXP, canUnlockMorphology, syncMorphologyUnlocks,
+    unlockMorphology, equipMorphology
+  };
+})();
+
+
+/* ===== src/css3d-renderer.js ===== */
+(function () {
+  'use strict';
+
+  const THEMES = Object.freeze({
+    'theme-lab': 'laboratory', lab: 'laboratory',
+    'theme-cosmos': 'galaxy', cosmos: 'galaxy', galaxy: 'galaxy',
+    'theme-crystal': 'crystal', crystal: 'crystal',
+    'theme-ocean': 'ocean', ocean: 'ocean',
+    'theme-forest': 'forest', forest: 'forest',
+    'theme-dream': 'dream', dream: 'dream'
+  });
+  const MOODS = Object.freeze({
+    'Vui vẻ': 'happy', 'Hạnh phúc': 'happy', 'Phấn khích': 'excited', 'Bình thường': 'calm',
+    'Buồn': 'sad', 'Đói': 'hungry', 'Buồn ngủ': 'sleepy', 'Đang ngủ': 'sleepy',
+    'Mệt mỏi': 'tired', 'Suy yếu': 'tired', 'Nguy cấp': 'sick', 'Ngạc nhiên': 'surprised',
+    'Ngại ngùng': 'shy', 'Bối rối': 'confused', 'Tò mò': 'curious', 'Đau ốm': 'sick'
+  });
+  const ACTION_PRIORITY = Object.freeze({ idle: 0, wave: 3, heart: 3, hug: 4, poke: 5, rub: 5, feed: 5, jump: 5, chase: 5, happy: 5, surprise: 6, melt: 8, sleep: 9, wake: 9, evolve: 10, recovery: 8 });
+  const PARTICLE_COUNTS = Object.freeze({ low: 14, medium: 28, high: 46, auto: 28 });
+
+  class PetriCSS3D {
+    constructor(host, options) {
+      this.host = host;
+      this.options = options || {};
+      this.character = null;
+      this.body = null;
+      this.face = null;
+      this.particlesCanvas = null;
+      this.particleContext = null;
+      this.particles = [];
+      this.raf = 0;
+      this.lastFrameAt = 0;
+      this.resizeObserver = null;
+      this.disposed = false;
+      this.hidden = document.hidden;
+      this.reducedMotion = !!this.options.reducedMotion;
+      this.particlesEnabled = this.options.particles !== false;
+      this.quality = this.options.quality || 'auto';
+      this.actionTimer = null;
+      this.action = 'idle';
+      this.actionPriority = 0;
+      this.actionQueue = [];
+      this.lastTapAt = 0;
+      this.tapTimer = null;
+      this.holdTimer = null;
+      this.pointer = null;
+      this.lastPointerAt = 0;
+      this.eyeTarget = { x: 0, y: 0 };
+      this.eyeCurrent = { x: 0, y: 0 };
+      this.idleTimer = null;
+      this.idleVariants = ['look', 'blink', 'tilt', 'happy', 'bounce'];
+      this.idleIndex = 0;
+      this.boundVisibility = () => this.onVisibilityChange();
+      this.boundPointerDown = (event) => this.onPointerDown(event);
+      this.boundPointerMove = (event) => this.onPointerMove(event);
+      this.boundPointerUp = (event) => this.onPointerUp(event);
+      this.boundPointerCancel = (event) => this.onPointerCancel(event);
+      this.boundReducedMotion = (event) => this.setReducedMotion(event.matches);
+    }
+
+    init() {
+      if (!this.host) throw new Error('Không tìm thấy khu vực Petri CSS 3D.');
+      this.buildScene();
+      this.bindEvents();
+      this.setQuality(this.quality);
+      this.setReducedMotion(this.reducedMotion);
+      this.setParticlesEnabled(this.particlesEnabled);
+      this.startParticles();
+      this.scheduleIdle();
+      this.host.dataset.renderer = 'css3d';
+      return { renderer: 'CSS 3D Renderer', mode: 'css3d-dom', particles: this.particles.length };
+    }
+
+    buildScene() {
+      this.host.innerHTML = `
+        <div class="css3d-world" data-theme="laboratory" aria-label="Thế giới Petri 3D CSS">
+          <div class="world-atmosphere"></div>
+          <div class="world-stars world-stars-a"></div><div class="world-stars world-stars-b"></div>
+          <div class="world-crystal crystal-one"></div><div class="world-crystal crystal-two"></div>
+          <div class="world-planet"></div><div class="world-nebula"></div>
+          <div class="petri-dish-3d" aria-hidden="true">
+            <div class="dish-under-shadow"></div>
+            <div class="dish-bottom"></div>
+            <div class="dish-glass-wall"></div>
+            <div class="dish-culture"></div>
+            <div class="dish-glass-top"></div>
+            <div class="dish-rim-highlight"></div>
+            <div class="dish-bubble bubble-a"></div><div class="dish-bubble bubble-b"></div><div class="dish-bubble bubble-c"></div><div class="dish-bubble bubble-d"></div>
+            <div class="dish-deco deco-leaf"></div><div class="dish-deco deco-crystal"></div><div class="dish-deco deco-flower"></div>
+            <!-- The pet anchor is a child of the dish itself: it can never drift relative to the Petri surface. -->
+            <div class="pet-character-anchor">
+              <div class="pet-character" data-morphology="classic" data-mood="happy" data-action="idle" role="button" tabindex="0" aria-label="Nấm men Mây. Chạm một lần để chọc nhẹ, chạm hai lần để làm tan chảy.">
+                <div class="pet-ground-shadow"></div>
+                <div class="pet-body-rig">
+                  <div class="pet-body-lobes"><i class="pet-lobe lobe-1"></i><i class="pet-lobe lobe-2"></i><i class="pet-lobe lobe-3"></i><i class="pet-lobe lobe-4"></i><i class="pet-lobe lobe-5"></i><i class="pet-lobe lobe-6"></i></div>
+                  <div class="pet-body-main">
+                    <div class="pet-body-core"></div>
+                    <div class="pet-facet facet-a"></div><div class="pet-facet facet-b"></div><div class="pet-facet facet-c"></div>
+                    <div class="pet-body-gloss"></div><div class="pet-body-rim"></div>
+                    <div class="pet-face">
+                      <div class="pet-brow brow-left"></div><div class="pet-brow brow-right"></div>
+                      <div class="pet-eye eye-left"><i class="eye-pupil"><b></b></i><i class="eye-lid"></i></div>
+                      <div class="pet-eye eye-right"><i class="eye-pupil"><b></b></i><i class="eye-lid"></i></div>
+                      <div class="pet-cheek cheek-left"></div><div class="pet-cheek cheek-right"></div>
+                      <div class="pet-mouth mouth-smile"></div><div class="pet-mouth mouth-o"></div><div class="pet-mouth mouth-sad"></div><div class="pet-mouth mouth-laugh"></div>
+                      <div class="pet-tear tear-left"></div><div class="pet-tear tear-right"></div>
+                    </div>
+                    <div class="pet-melt-stream stream-a"></div><div class="pet-melt-stream stream-b"></div><div class="pet-melt-stream stream-c"></div>
+                    <div class="pet-touch-dent"></div>
+                    <div class="pet-ornament ornament-star">✦</div><div class="pet-ornament ornament-crystal"></div><div class="pet-ornament ornament-aura"></div>
+                  </div>
+                </div>
+                <div class="pet-cream-puddle"></div>
+                <div class="pet-action-spark spark-one">✦</div><div class="pet-action-spark spark-two">✧</div><div class="pet-action-heart">♥</div>
+                <div class="pet-shadow-contact"></div>
+              </div>
+            </div>
+          </div>
+          <div class="css-particles" aria-hidden="true"></div>
+          <canvas class="css-particle-canvas" aria-hidden="true"></canvas>
+          <div class="css3d-light-orb orb-one"></div><div class="css3d-light-orb orb-two"></div>
+        </div>`;
+      this.world = this.host.querySelector('.css3d-world');
+      this.character = this.host.querySelector('.pet-character');
+      this.characterAnchor = this.host.querySelector('.pet-character-anchor');
+      this.body = this.host.querySelector('.pet-body-main');
+      this.face = this.host.querySelector('.pet-face');
+      this.particlesCanvas = this.host.querySelector('.css-particle-canvas');
+      this.particleContext = this.particlesCanvas.getContext('2d', { alpha: true });
+      this.particleNodes = this.host.querySelector('.css-particles');
+      this.resizeCanvas();
+      this.createAmbientParticles();
+      this.setTheme(this.options.theme || 'theme-lab');
+    }
+
+    bindEvents() {
+      this.character.addEventListener('pointerdown', this.boundPointerDown);
+      this.character.addEventListener('pointermove', this.boundPointerMove);
+      this.character.addEventListener('pointerup', this.boundPointerUp);
+      this.character.addEventListener('pointercancel', this.boundPointerCancel);
+      this.character.addEventListener('lostpointercapture', this.boundPointerCancel);
+      this.character.addEventListener('keydown', (event) => {
+        if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); this.playAction('poke'); this.emitInteraction('poke', 'Mây giật mình khi bạn chạm nhẹ.'); }
+      });
+      document.addEventListener('visibilitychange', this.boundVisibility);
+      this.motionQuery = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
+      if (this.motionQuery) {
+        if (!this.options.reducedMotion) this.setReducedMotion(this.motionQuery.matches);
+        if (this.motionQuery.addEventListener) this.motionQuery.addEventListener('change', this.boundReducedMotion);
+        else if (this.motionQuery.addListener) this.motionQuery.addListener(this.boundReducedMotion);
+      }
+      if (window.ResizeObserver) {
+        this.resizeObserver = new ResizeObserver(() => this.resizeCanvas());
+        this.resizeObserver.observe(this.host);
+      } else window.addEventListener('resize', this.boundResize = () => this.resizeCanvas(), { passive: true });
+    }
+
+    createAmbientParticles() {
+      if (!this.particleNodes) return;
+      const symbols = ['·', '✦', '✧', '°', '•'];
+      const count = this.quality === 'low' ? 8 : 15;
+      this.particleNodes.innerHTML = Array.from({ length: count }, (_, index) => `<i class="ambient-particle p-${index % 5}" style="--p-x:${(index * 67 + 13) % 100}%;--p-y:${(index * 43 + 8) % 100}%;--p-delay:${(index % 7) * -0.7}s;--p-duration:${7 + (index % 6)}s">${symbols[index % symbols.length]}</i>`).join('');
+    }
+
+    resizeCanvas() {
+      if (!this.particlesCanvas || !this.host) return;
+      const rect = this.host.getBoundingClientRect();
+      const dpr = Math.min(window.devicePixelRatio || 1, this.quality === 'high' ? 1.5 : 1.15);
+      const width = Math.max(1, Math.round(rect.width * dpr));
+      const height = Math.max(1, Math.round(rect.height * dpr));
+      if (this.particlesCanvas.width !== width || this.particlesCanvas.height !== height) {
+        this.particlesCanvas.width = width; this.particlesCanvas.height = height;
+        this.particlesCanvas.style.width = `${rect.width}px`; this.particlesCanvas.style.height = `${rect.height}px`;
+      }
+      if (this.particleContext) this.particleContext.setTransform(dpr, 0, 0, dpr, 0, 0);
+      this.canvasSize = { width: rect.width, height: rect.height };
+
+      // Fit the complete character silhouette inside the visible culture ellipse.
+      // Account for perspective magnification from translateZ(50px), and leave room for idle/jump/melt motion.
+      const dish = this.host.querySelector('.petri-dish-3d');
+      if (dish && this.characterAnchor) {
+        const dishRect = dish.getBoundingClientRect();
+        const plateAngle = 40 * Math.PI / 180;
+        const projectedCultureHeight = dishRect.height * 0.78 * Math.cos(plateAngle);
+        const cultureWidth = dishRect.width * 0.80;
+        const perspectiveFactor = 1100 / (1100 - 50);
+        const safeHeight = projectedCultureHeight * 0.70;
+        const safeWidth = cultureWidth * 0.74;
+        const scaleByHeight = safeHeight / (195 * perspectiveFactor);
+        const scaleByWidth = safeWidth / (210 * perspectiveFactor);
+        const fitScale = Math.max(0.42, Math.min(0.88, scaleByHeight, scaleByWidth));
+        this.characterAnchor.style.setProperty('--pet-fit-scale', fitScale.toFixed(3));
+        // The culture ellipse is projected by rotateX + perspective, so its visible center is not
+        // exactly the dish rectangle center. Dock the anchor to the measured projected ellipse.
+        const culture = this.host.querySelector('.dish-culture');
+        if (culture) {
+          // Always measure from a zero-offset baseline. If we measure the previously docked
+          // anchor and overwrite the offset with only the remaining delta, the next resize
+          // removes the correction and makes the character jump out of the visible culture.
+          this.characterAnchor.style.setProperty('--pet-anchor-x', '0px');
+          this.characterAnchor.style.setProperty('--pet-anchor-y', '0px');
+          const cultureRect = culture.getBoundingClientRect();
+          const anchorRect = this.characterAnchor.getBoundingClientRect();
+          const cultureCenterX = cultureRect.left + cultureRect.width / 2;
+          const cultureCenterY = cultureRect.top + cultureRect.height / 2;
+          const anchorCenterX = anchorRect.left + anchorRect.width / 2;
+          const anchorCenterY = anchorRect.top + anchorRect.height / 2;
+          const dockX = (cultureCenterX - anchorCenterX) / perspectiveFactor;
+          const dockY = (cultureCenterY - anchorCenterY) / perspectiveFactor;
+          this.characterAnchor.style.setProperty('--pet-anchor-x', `${dockX.toFixed(2)}px`);
+          this.characterAnchor.style.setProperty('--pet-anchor-y', `${dockY.toFixed(2)}px`);
+        }
+      }
+    }
+
+    startParticles() {
+      if (this.raf || this.disposed) return;
+      const frame = (now) => {
+        this.raf = 0;
+        if (this.disposed || this.hidden) return;
+        const delta = Math.min(40, now - (this.lastFrameAt || now));
+        this.lastFrameAt = now;
+        this.drawParticles(delta, now);
+        if (this.character) this.updateGaze(delta);
+        if (this.particlesEnabled || this.eyeTarget.x || this.eyeTarget.y) this.raf = requestAnimationFrame(frame);
+      };
+      this.raf = requestAnimationFrame(frame);
+    }
+
+    createParticles() {
+      const count = PARTICLE_COUNTS[this.quality] || PARTICLE_COUNTS.medium;
+      this.particles = Array.from({ length: count }, (_, index) => ({
+        x: Math.random(), y: Math.random(), z: Math.random(), size: 0.8 + Math.random() * (this.quality === 'high' ? 2.7 : 2),
+        speed: 0.000025 + Math.random() * 0.000095, drift: (Math.random() - 0.5) * 0.00012,
+        phase: Math.random() * Math.PI * 2, hue: index % 4
+      }));
+    }
+
+    drawParticles(delta, now) {
+      if (!this.particleContext || !this.canvasSize) return;
+      const ctx = this.particleContext, { width, height } = this.canvasSize;
+      ctx.clearRect(0, 0, width, height);
+      if (!this.particlesEnabled || this.reducedMotion) return;
+      const palette = this.world.dataset.theme === 'galaxy' ? ['#ffffff', '#c4b4ff', '#8ed9ff', '#ffda9c'] : ['#ffffff', '#c2efff', '#d7ceff', '#ffdbeb'];
+      for (const p of this.particles) {
+        p.y -= p.speed * delta; p.x += p.drift * delta;
+        if (p.y < -0.04) { p.y = 1.04; p.x = Math.random(); }
+        if (p.x < -0.05) p.x = 1.05; if (p.x > 1.05) p.x = -0.05;
+        const twinkle = this.reducedMotion ? 0.5 : 0.28 + (Math.sin(now * 0.001 + p.phase) + 1) * 0.24;
+        const x = p.x * width, y = p.y * height;
+        ctx.globalAlpha = twinkle;
+        ctx.fillStyle = palette[p.hue]; ctx.shadowColor = palette[p.hue]; ctx.shadowBlur = p.size * 4;
+        ctx.beginPath(); ctx.arc(x, y, p.size, 0, Math.PI * 2); ctx.fill();
+      }
+      ctx.globalAlpha = 1; ctx.shadowBlur = 0;
+    }
+
+    updateGaze(delta) {
+      const ease = Math.min(1, delta * 0.012);
+      this.eyeCurrent.x += (this.eyeTarget.x - this.eyeCurrent.x) * ease;
+      this.eyeCurrent.y += (this.eyeTarget.y - this.eyeCurrent.y) * ease;
+      this.character.style.setProperty('--gaze-x', `${this.eyeCurrent.x.toFixed(2)}px`);
+      this.character.style.setProperty('--gaze-y', `${this.eyeCurrent.y.toFixed(2)}px`);
+    }
+
+    onPointerDown(event) {
+      if (event.button !== undefined && event.button !== 0) return;
+      if (this.pointer) return;
+      const pointerStartedAt = performance.now();
+      const doubleTapCandidate = this.lastTapAt > 0 && pointerStartedAt - this.lastTapAt <= 320;
+      if (doubleTapCandidate) { clearTimeout(this.tapTimer); this.tapTimer = null; }
+      this.pointer = { id: event.pointerId, x: event.clientX, y: event.clientY, moved: false, held: false, doubleTap: doubleTapCandidate, startedAt: pointerStartedAt };
+      try { this.character.setPointerCapture(event.pointerId); } catch (_) {}
+      this.character.classList.add('is-pressed');
+      const rect = this.character.getBoundingClientRect();
+      const localX = (event.clientX - rect.left) / Math.max(1, rect.width);
+      const localY = (event.clientY - rect.top) / Math.max(1, rect.height);
+      this.character.style.setProperty('--poke-x', `${Math.max(0, Math.min(1, localX)) * 100}%`);
+      this.character.style.setProperty('--poke-y', `${Math.max(0, Math.min(1, localY)) * 100}%`);
+      this.holdTimer = window.setTimeout(() => {
+        if (!this.pointer || this.pointer.moved) return;
+        this.pointer.held = true; this.playAction('rub'); this.emitInteraction('rub', 'Mây mềm mại lún xuống khi bạn vuốt ve.');
+      }, 420);
+    }
+
+    onPointerMove(event) {
+      if (this.pointer && event.pointerId === this.pointer.id) {
+        const dx = event.clientX - this.pointer.x, dy = event.clientY - this.pointer.y;
+        if (Math.hypot(dx, dy) > 13) {
+          this.pointer.moved = true;
+          clearTimeout(this.holdTimer);
+          this.character.classList.remove('is-pressed');
+          this.character.style.setProperty('--drag-x', `${Math.max(-8, Math.min(8, dx * 0.12))}px`);
+          this.character.style.setProperty('--drag-y', `${Math.max(-6, Math.min(6, dy * 0.08))}px`);
+          this.eyeTarget.x = Math.max(-4, Math.min(4, dx * 0.025));
+          this.eyeTarget.y = Math.max(-3, Math.min(3, dy * 0.025));
+        }
+      } else {
+        const rect = this.character.getBoundingClientRect();
+        this.eyeTarget.x = Math.max(-4, Math.min(4, (event.clientX - rect.left - rect.width / 2) * 0.018));
+        this.eyeTarget.y = Math.max(-3, Math.min(3, (event.clientY - rect.top - rect.height / 2) * 0.018));
+      }
+    }
+
+    onPointerUp(event) {
+      if (!this.pointer || event.pointerId !== this.pointer.id) return;
+      const pointer = this.pointer; this.pointer = null;
+      clearTimeout(this.holdTimer); this.holdTimer = null;
+      this.character.classList.remove('is-pressed');
+      this.character.style.setProperty('--drag-x', '0px'); this.character.style.setProperty('--drag-y', '0px');
+      if (pointer.held) { this.lastTapAt = 0; return; }
+      if (pointer.moved) { this.lastTapAt = 0; this.playAction('chase'); this.emitInteraction('drag', 'Mây lon ton chạy theo ngón tay của bạn.'); return; }
+      const now = performance.now();
+      if (pointer.doubleTap) {
+        clearTimeout(this.tapTimer); this.tapTimer = null; this.lastTapAt = 0;
+        this.playAction('melt'); this.emitInteraction('melt', 'Mây tan chảy mềm như kem rồi tự hồi phục!');
+      } else {
+        this.lastTapAt = now;
+        this.tapTimer = window.setTimeout(() => {
+          this.tapTimer = null; this.lastTapAt = 0;
+          this.playAction('poke'); this.emitInteraction('poke', 'Mây giật mình đáng yêu khi được chọc nhẹ.');
+        }, 320);
+      }
+    }
+
+    onPointerCancel(event) {
+      if (!this.pointer || (event.pointerId !== undefined && event.pointerId !== this.pointer.id)) return;
+      const cancelled = this.pointer;
+      clearTimeout(this.holdTimer); this.holdTimer = null; this.pointer = null;
+      if (cancelled && cancelled.doubleTap) this.lastTapAt = 0;
+      if (this.character) {
+        this.character.classList.remove('is-pressed');
+        this.character.style.setProperty('--drag-x', '0px');
+        this.character.style.setProperty('--drag-y', '0px');
+      }
+    }
+
+    emitInteraction(type, detail) {
+      window.dispatchEvent(new CustomEvent('petribio:interaction', { detail: { type, detail } }));
+    }
+
+    playAction(type, options) {
+      const next = type || 'idle';
+      const priority = ACTION_PRIORITY[next] || 3;
+      if (this.action !== 'idle' && this.actionTimer && priority < this.actionPriority) {
+        if (this.actionQueue.length < 4) this.actionQueue.push({ type: next, options });
+        return false;
+      }
+      clearTimeout(this.actionTimer);
+      this.character.classList.remove(`action-${this.action}`);
+      this.action = next; this.actionPriority = priority;
+      this.character.dataset.action = next;
+      this.character.classList.add(`action-${next}`);
+      if (next === 'poke' && options && options.hitLocal) {
+        this.character.style.setProperty('--poke-x', `${50 + options.hitLocal.x * 35}%`);
+        this.character.style.setProperty('--poke-y', `${50 - options.hitLocal.y * 35}%`);
+      }
+      const durations = { poke: 760, rub: 1050, melt: 2450, recovery: 1500, jump: 900, chase: 1150, roll: 1100, feed: 1050, heart: 1200, hug: 1250, wave: 950, happy: 1250, surprise: 900, shy: 1250, sleep: 0, wake: 1550, evolve: 2400 };
+      const duration = options && options.duration ? options.duration : (durations[next] ?? 900);
+      if (duration > 0) {
+        this.actionTimer = window.setTimeout(() => this.finishAction(next), duration);
+      }
+      if (next === 'melt') this.character.dataset.mood = 'surprised';
+      else if (next === 'poke') this.character.dataset.mood = 'surprised';
+      else if (next === 'heart' || next === 'hug' || next === 'happy') this.character.dataset.mood = 'happy';
+      else if (next === 'rub') this.character.dataset.mood = 'shy';
+      else if (next === 'sleep') this.character.dataset.mood = 'sleepy';
+      else if (next === 'wake') this.character.dataset.mood = 'surprised';
+      return true;
+    }
+
+    finishAction(previous) {
+      if (this.action !== previous) return;
+      this.character.classList.remove(`action-${previous}`);
+      this.action = 'idle'; this.actionPriority = 0;
+      this.character.dataset.action = 'idle';
+      if (this.actionQueue.length) {
+        const next = this.actionQueue.shift(); this.playAction(next.type, next.options);
+      } else if (previous === 'melt') {
+        this.character.classList.add('action-recovery');
+        this.character.dataset.action = 'recovery';
+        window.setTimeout(() => this.character && this.character.classList.remove('action-recovery'), 800);
+      }
+    }
+
+    scheduleIdle() {
+      clearTimeout(this.idleTimer);
+      if (this.reducedMotion || this.hidden || this.disposed) return;
+      const delay = 4200 + Math.random() * 3600;
+      this.idleTimer = window.setTimeout(() => {
+        if (this.action === 'idle') {
+          const variants = ['look', 'blink', 'tilt', 'happy', 'bounce'];
+          const chosen = variants[Math.floor(Math.random() * variants.length)];
+          this.character.dataset.idle = chosen;
+          this.character.classList.remove('idle-variant'); void this.character.offsetWidth;
+          this.character.classList.add('idle-variant');
+          window.setTimeout(() => this.character && this.character.classList.remove('idle-variant'), 1200);
+        }
+        this.scheduleIdle();
+      }, delay);
+    }
+
+    setMood(mood) {
+      const next = MOODS[mood] || 'calm';
+      this.character.dataset.mood = next;
+      if (mood === 'Đang ngủ') this.character.dataset.mood = 'sleepy';
+    }
+
+    setTheme(theme) {
+      const next = THEMES[theme] || 'laboratory';
+      this.world.dataset.theme = next;
+      this.character.dataset.theme = next;
+      this.host.dataset.theme = next;
+    }
+
+    setEvolutionStage(level) {
+      const value = Math.max(1, Number(level) || 1);
+      const maturity = Math.min(5, 1 + Math.floor(Math.log2(value)));
+      this.character.dataset.maturity = String(maturity);
+      this.character.style.setProperty('--maturity', String(maturity));
+      this.character.setAttribute('aria-label', `Nấm men Mây, Pet Level ${value}. Chạm một lần để chọc nhẹ, chạm hai lần để làm tan chảy.`);
+    }
+
+    setMorphology(id) {
+      const allowed = ['classic', 'star', 'crystal', 'cloud', 'heart', 'flower', 'moon', 'galaxy', 'rainbow', 'mystic'];
+      this.character.dataset.morphology = allowed.includes(id) ? id : 'classic';
+      this.resizeCanvas();
+    }
+
+    setQuality(preset) {
+      this.quality = ['low', 'medium', 'high', 'auto'].includes(preset) ? preset : 'auto';
+      this.host.dataset.quality = this.quality;
+      this.world.dataset.quality = this.quality;
+      this.createParticles(); this.createAmbientParticles(); this.resizeCanvas();
+      if (this.quality === 'low') this.particlesEnabled = this.particlesEnabled;
+      if (!this.raf && !this.hidden) this.startParticles();
+    }
+
+    setParticlesEnabled(enabled) {
+      this.particlesEnabled = !!enabled;
+      this.host.classList.toggle('particles-disabled', !this.particlesEnabled);
+      this.world.classList.toggle('particles-disabled', !this.particlesEnabled);
+      if (!this.particlesEnabled && this.particleContext && this.canvasSize) this.particleContext.clearRect(0, 0, this.canvasSize.width, this.canvasSize.height);
+      if (this.particlesEnabled && !this.hidden && !this.raf) this.startParticles();
+    }
+
+    setReducedMotion(enabled) {
+      this.reducedMotion = !!enabled;
+      this.host.classList.toggle('reduced-motion', this.reducedMotion);
+      this.world.classList.toggle('reduced-motion', this.reducedMotion);
+      if (this.reducedMotion) {
+        clearTimeout(this.idleTimer);
+        if (this.particleContext && this.canvasSize) this.particleContext.clearRect(0, 0, this.canvasSize.width, this.canvasSize.height);
+      } else this.scheduleIdle();
+    }
+
+    onVisibilityChange() {
+      this.hidden = document.hidden;
+      this.host.classList.toggle('scene-hidden', this.hidden);
+      this.world.classList.toggle('scene-hidden', this.hidden);
+      if (this.hidden) {
+        if (this.raf) cancelAnimationFrame(this.raf);
+        this.raf = 0; clearTimeout(this.idleTimer);
+      } else {
+        this.lastFrameAt = 0; this.startParticles(); this.scheduleIdle();
+      }
+    }
+
+    dispose() {
+      this.disposed = true;
+      clearTimeout(this.actionTimer); clearTimeout(this.tapTimer); clearTimeout(this.holdTimer); clearTimeout(this.idleTimer);
+      if (this.raf) cancelAnimationFrame(this.raf);
+      if (this.resizeObserver) this.resizeObserver.disconnect();
+      else if (this.boundResize) window.removeEventListener('resize', this.boundResize);
+      document.removeEventListener('visibilitychange', this.boundVisibility);
+      if (this.motionQuery) {
+        if (this.motionQuery.removeEventListener) this.motionQuery.removeEventListener('change', this.boundReducedMotion);
+        else if (this.motionQuery.removeListener) this.motionQuery.removeListener(this.boundReducedMotion);
+      }
+      if (this.character) {
+        this.character.removeEventListener('pointerdown', this.boundPointerDown);
+        this.character.removeEventListener('pointermove', this.boundPointerMove);
+        this.character.removeEventListener('pointerup', this.boundPointerUp);
+        this.character.removeEventListener('pointercancel', this.boundPointerCancel);
+      }
+      this.host.innerHTML = '';
+    }
+  }
+
+  window.PetriCSS3D = PetriCSS3D;
+  window.PetriRenderer = PetriCSS3D;
+})();
+
+
+/* ===== src/quiz.js ===== */
+(function () {
+  'use strict';
+  window.PetriQuiz = [
+    { id: 'bio-001', topic: 'Sinh học tế bào', level: 'Cơ bản', question: 'Đơn phân cấu tạo nên protein là gì?', options: ['Nucleotide', 'Amino acid', 'Glucose', 'Glycerol'], correct: 1, explanation: 'Protein là polymer được cấu tạo từ các đơn phân amino acid liên kết với nhau bằng liên kết peptide.' },
+    { id: 'bio-002', topic: 'Sinh học phân tử', level: 'Cơ bản', question: 'Phân tử nào là vật chất di truyền chủ yếu ở phần lớn sinh vật?', options: ['DNA', 'Cellulose', 'Phospholipid', 'ATP'], correct: 0, explanation: 'Ở phần lớn sinh vật, DNA lưu giữ và truyền đạt thông tin di truyền. Một số virus sử dụng RNA.' },
+    { id: 'bio-003', topic: 'Tế bào', level: 'Cơ bản', question: 'Bào quan nào là trung tâm hô hấp hiếu khí ở tế bào nhân thực?', options: ['Ribosome', 'Lục lạp', 'Ty thể', 'Bộ máy Golgi'], correct: 2, explanation: 'Ty thể là nơi diễn ra phần lớn các giai đoạn tạo ATP của hô hấp tế bào hiếu khí.' },
+    { id: 'bio-004', topic: 'Virus và vi sinh vật', level: 'Trung bình', question: 'Đặc điểm nào đúng với virus?', options: ['Có cấu tạo tế bào hoàn chỉnh', 'Tự sinh sản trong môi trường vô bào', 'Kí sinh nội bào bắt buộc', 'Luôn có cả DNA và RNA'], correct: 2, explanation: 'Virus không có cấu tạo tế bào và cần bộ máy của tế bào chủ để nhân lên.' },
+    { id: 'bio-005', topic: 'Sinh học tế bào', level: 'Trung bình', question: 'Trong phân tử ATP, năng lượng dễ được giải phóng khi?', options: ['Thủy phân nhóm phosphate cuối', 'Tạo liên kết glycoside', 'Phân giải cellulose', 'Tạo liên kết peptide'], correct: 0, explanation: 'Thủy phân ATP thành ADP và phosphate vô cơ giải phóng năng lượng tự do cho hoạt động tế bào.' },
+    { id: 'bio-006', topic: 'Di truyền học', level: 'Trung bình', question: 'Enzyme nào xúc tác tổng hợp mạch DNA mới trong nhân đôi?', options: ['RNA polymerase', 'DNA polymerase', 'Ligase chỉ', 'Amylase'], correct: 1, explanation: 'DNA polymerase bổ sung nucleotide theo nguyên tắc bổ sung để kéo dài mạch DNA mới.' },
+    { id: 'bio-007', topic: 'Sinh thái học', level: 'Cơ bản', question: 'Nhóm sinh vật nào giữ vai trò sinh vật sản xuất trong hệ sinh thái?', options: ['Động vật ăn thịt', 'Nấm hoại sinh', 'Thực vật xanh', 'Động vật ăn cỏ'], correct: 2, explanation: 'Sinh vật sản xuất tự tổng hợp chất hữu cơ, chủ yếu thông qua quang hợp ở hệ sinh thái trên cạn.' },
+    { id: 'bio-008', topic: 'Tiến hóa', level: 'Trung bình', question: 'Đơn vị tiến hóa cơ sở trong quan niệm tiến hóa hiện đại là?', options: ['Cá thể', 'Quần thể', 'Hệ sinh thái', 'Loài sinh học bất kỳ'], correct: 1, explanation: 'Quần thể là đơn vị tiến hóa cơ sở vì tần số allele và thành phần kiểu gene có thể biến đổi qua các thế hệ.' },
+    { id: 'bio-009', topic: 'Sinh học phân tử', level: 'Nâng cao', question: 'Một gene có 3.000 nucleotide trên cả hai mạch. Gene có bao nhiêu cặp nucleotide?', options: ['750', '1.500', '3.000', '6.000'], correct: 1, explanation: 'DNA mạch kép có hai nucleotide ứng với mỗi cặp. Số cặp = 3.000 / 2 = 1.500.' },
+    { id: 'bio-010', topic: 'Virus và vi sinh vật', level: 'Nâng cao', question: 'Vì sao virus RNA thường có tốc độ phát sinh biến dị cao?', options: ['RNA luôn dài hơn DNA', 'Nhiều enzyme sao chép RNA ít khả năng sửa sai', 'Virus RNA không chịu chọn lọc', 'RNA không có nucleotide'], correct: 1, explanation: 'Nhiều RNA-dependent RNA polymerase thiếu cơ chế sửa sai hiệu quả, làm tăng tần số đột biến trong quá trình nhân lên.' },
+    { id: 'bio-011', topic: 'Sinh lý thực vật', level: 'Trung bình', question: 'Thoát hơi nước ở lá chủ yếu diễn ra qua cấu trúc nào?', options: ['Mạch gỗ', 'Khí khổng', 'Lông hút', 'Mạch rây'], correct: 1, explanation: 'Phần lớn nước thoát ra khỏi lá qua khí khổng; một phần nhỏ qua lớp cutin.' },
+    { id: 'bio-012', topic: 'Sinh lý động vật', level: 'Nâng cao', question: 'Trong cung phản xạ, bộ phận nào trực tiếp truyền xung thần kinh từ thụ quan về trung ương?', options: ['Neuron hướng tâm', 'Neuron li tâm', 'Cơ quan phản ứng', 'Tuyến nội tiết'], correct: 0, explanation: 'Neuron hướng tâm (neuron cảm giác) dẫn truyền xung thần kinh từ thụ quan về trung ương thần kinh.' }
+  ];
+})();
+
+
+/* ===== src/main.js ===== */
+(function () {
+  'use strict';
+  const $ = (selector, root) => (root || document).querySelector(selector);
+  const $$ = (selector, root) => Array.from((root || document).querySelectorAll(selector));
+  let state = window.PetriState.load();
+  const navTitles = {
+    home: ['Trang chủ', 'Đĩa Petri đang chờ bạn chăm sóc.'],
+    friends: ['Bạn bè', 'Kết nối và ghé thăm những nhà sinh học khác.'],
+    explore: ['Khám phá', 'Tìm phòng Petri, nhiệm vụ và hoạt động cộng đồng.'],
+    learning: ['Trung tâm học tập', 'Ôn tập Sinh học THPT qua câu hỏi có giải thích.'],
+    store: ['Cửa hàng', 'Mở khóa chủ đề và vật phẩm trang trí.'],
+    collection: ['Bộ sưu tập', 'Những chủ đề và hiệu ứng bạn đã sở hữu.'],
+    achievements: ['Thành tựu', 'Lưu lại những cột mốc trong hành trình chăm sóc.'],
+    settings: ['Cài đặt', 'Tùy chỉnh trải nghiệm và kết nối dịch vụ cloud.'],
+    more: ['Khám phá thêm', 'Nhật ký, trợ giúp và thông tin ứng dụng.']
+  };
+  const shopItems = [
+    { id: 'theme-lab', name: 'Phòng thí nghiệm', desc: 'Môi trường xanh pastel nguyên bản.', price: 0, type: 'theme', rarity: 'Đang sử dụng', swatch: 'lab' },
+    { id: 'theme-ocean', name: 'Đại dương xanh', desc: 'Mặt nước lam trong và bong bóng biển.', price: 120, type: 'theme', rarity: 'Rare', swatch: 'ocean' },
+    { id: 'theme-cosmos', name: 'Vũ trụ mộng mơ', desc: 'Sắc tím tinh vân và bụi sao phát sáng.', price: 180, type: 'theme', rarity: 'Epic', swatch: 'cosmos' },
+    { id: 'theme-forest', name: 'Khu rừng tí hon', desc: 'Ánh sáng xanh dịu của khu rừng.', price: 150, type: 'theme', rarity: 'Uncommon', swatch: 'forest' },
+    { id: 'theme-crystal', name: 'Hang động pha lê', desc: 'Tinh thể bay và ánh sáng lạnh phản chiếu.', price: 210, type: 'theme', rarity: 'Epic', swatch: 'crystal' },
+    { id: 'theme-dream', name: 'Thế giới giấc mơ', desc: 'Mây mềm, ánh sao và ánh sáng mộng mơ.', price: 240, type: 'theme', rarity: 'Legendary', swatch: 'dream' }
+  ];
+  let page = 'home';
+  let scene = null;
+  let cloudClient = null;
+  let supabaseSdkPromise = null;
+  let cloudUser = null;
+  let authSubscription = null;
+  let cloudStatusText = 'Chưa cấu hình Supabase · Dữ liệu lưu trên thiết bị';
+  let cloudStatusKind = 'demo';
+  let cloudError = '';
+  let currentQuestion = null;
+  let quizAnswered = false;
+  let quizCount = 0;
+  let roomChannel = null;
+  let activeRoom = null;
+  let runnerTimer = null;
+  let runnerScore = 0;
+  let lastSleep = null;
+  let lastSceneLevel = null;
+  let lastSceneMorphology = null;
+  let reminderSentFor = '';
+  let lastFeedErrorAt = 0;
+
+  function escapeHTML(value) {
+    return String(value == null ? '' : value).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  }
+  function numberFormat(value) { return new Intl.NumberFormat('vi-VN').format(Math.round(Number(value) || 0)); }
+  function toast(title, detail, kind) {
+    const stack = $('#toastStack');
+    const item = document.createElement('div');
+    item.className = `toast ${kind || ''}`;
+    item.innerHTML = `<b>${escapeHTML(title)}</b>${detail ? `<small>${escapeHTML(detail)}</small>` : ''}`;
+    stack.appendChild(item);
+    window.setTimeout(() => item.remove(), 3600);
+  }
+  function showModal(title, content) {
+    $('#modalContent').innerHTML = `<h2 id="modalTitle">${escapeHTML(title)}</h2>${content}`;
+    $('#modalBackdrop').hidden = false;
+  }
+  function closeModal() { $('#modalBackdrop').hidden = true; }
+  function setCloudStatus(text, kind) {
+    cloudStatusText = text; cloudStatusKind = kind || 'demo';
+    const pill = $('#cloudPill');
+    if (pill) {
+      pill.innerHTML = `<span class="status-dot"></span><span>${escapeHTML(kind === 'ok' ? 'Đã đăng nhập' : kind === 'error' ? 'Cloud lỗi' : 'Chế độ demo')}</span>`;
+      pill.title = text;
+    }
+  }
+  function setPage(next) {
+    page = next in navTitles ? next : 'home';
+    $$('.nav-item,[data-nav].bottom-nav button').forEach((b) => b.classList.toggle('active', b.dataset.nav === page));
+    $('#homeView').hidden = page !== 'home';
+    $('#dynamicView').hidden = page === 'home';
+    $('#sidebar').classList.remove('open');
+    if (page !== 'home') renderDynamicPage();
+    else { lastSceneMorphology = null; renderState(); }
+    window.scrollTo({ top: 0, behavior: state.settings.reducedMotion ? 'auto' : 'smooth' });
+  }
+  function pageHeader(kicker, title, sub, action) {
+    return `<div class="page-head"><div><div class="eyebrow">${escapeHTML(kicker)}</div><h1>${escapeHTML(title)}</h1><p>${escapeHTML(sub)}</p></div>${action || ''}</div>`;
+  }
+  function card(icon, title, desc, meta) {
+    return `<article class="content-card"><div class="big-card-icon">${icon}</div><h3>${escapeHTML(title)}</h3><p>${escapeHTML(desc)}</p>${meta ? `<div class="card-meta">${meta}</div>` : ''}</article>`;
+  }
+  function renderDynamicPage() {
+    const root = $('#dynamicContent');
+    if (!root) return;
+    if (page === 'friends') {
+      root.innerHTML = pageHeader('SOCIAL LAB', 'Bạn bè', 'Gửi mã kết bạn hoặc quản lý lời mời trong hệ thống cloud.', '<span class="tag">Tài khoản & quyền riêng tư</span>') + `
+        <div class="settings-grid"><section class="content-card"><div class="big-card-icon">♧</div><h3>Kết bạn bằng mã</h3><p>Nhập Friend Code của người chơi. Yêu cầu được xử lý qua Supabase khi bạn đã đăng nhập.</p><label class="field-label" for="friendCodeField">Mã kết bạn</label><input class="field" id="friendCodeField" maxlength="8" placeholder="VD: A1B2C3D4"><button class="primary-button" id="sendFriendBtn" style="margin-top:12px">Gửi lời mời</button><div id="friendFeedback" class="cloud-status">${cloudUser ? 'Đã sẵn sàng gửi lời mời.' : 'Cần cấu hình Supabase và đăng nhập để gửi lời mời thật.'}</div></section>
+        <section class="content-card"><div class="big-card-icon">🧑‍🤝‍🧑</div><h3>Danh sách bạn bè</h3><p>Danh sách bạn bè thật chỉ hiển thị sau khi backend được cấu hình và tài khoản xác thực.</p><div class="empty-note" style="margin-top:15px">${cloudUser ? 'Tài khoản đã đăng nhập. Bản bàn giao hiện hỗ trợ gửi lời mời; giao diện quản lý danh sách bạn bè đầy đủ cần được nối thêm theo chính sách quyền riêng tư.' : 'Đang ở chế độ khách. Không tạo bạn bè hoặc trạng thái online giả.'}</div></section></div>`;
+    } else if (page === 'explore') {
+      root.innerHTML = pageHeader('DISCOVER', 'Khám phá', 'Tạo phòng Petri hoặc tham gia phòng bằng mã mời.', '<span class="tag">Petri Social</span>') + `
+        <div class="settings-grid"><section class="content-card"><div class="big-card-icon">🧫</div><h3>Tạo phòng Petri chung</h3><p>Phòng thật được lưu trong PostgreSQL. Tối đa 6 người/phòng theo migration hiện tại.</p><label class="field-label" for="roomNameField">Tên phòng</label><input class="field" id="roomNameField" maxlength="36" value="Phòng thí nghiệm vui vẻ"><div class="field-row"><div><label class="field-label" for="roomCapacity">Số người</label><select class="field" id="roomCapacity"><option>2</option><option>3</option><option>4</option><option>5</option><option selected>6</option></select></div><div><label class="field-label" for="roomPrivacy">Quyền truy cập</label><select class="field" id="roomPrivacy"><option value="true">Công khai</option><option value="false">Riêng tư</option></select></div></div><button class="primary-button" id="createRoomBtn" style="margin-top:12px">Tạo phòng</button></section>
+        <section class="content-card"><div class="big-card-icon">🔑</div><h3>Tham gia bằng mã</h3><p>Nhập mã mời do chủ phòng chia sẻ.</p><label class="field-label" for="roomCodeField">Mã phòng</label><input class="field" id="roomCodeField" maxlength="8" placeholder="8 ký tự"><button class="primary-button" id="joinRoomBtn" style="margin-top:12px">Tham gia phòng</button><div id="roomFeedback" class="cloud-status">${cloudUser ? 'Đã sẵn sàng kết nối.' : 'Phòng cloud cần tài khoản đã xác thực.'}</div></section></div>
+        <section class="content-card" style="margin-top:16px"><div class="panel-heading"><div class="panel-title"><span class="panel-icon">🌐</span><div><h2>Phòng công khai</h2><small>Danh sách lấy từ Supabase, không phải dữ liệu demo</small></div></div><button class="text-button" id="refreshRoomsBtn">Làm mới</button></div><div id="publicRooms" class="empty-note">${cloudUser ? 'Đang tải danh sách phòng…' : 'Hãy đăng nhập để tải phòng công khai đang hoạt động.'}</div></section>
+        <section class="content-card" id="roomChatCard" style="margin-top:16px" hidden><div class="panel-heading"><div class="panel-title"><span class="panel-icon">💬</span><div><h2 id="activeRoomTitle">Phòng đang tham gia</h2><small id="activeRoomInfo">Realtime chat</small></div></div><button class="text-button" id="leaveRoomBtn">Rời phòng</button></div><div id="chatMessages" class="empty-note" style="max-height:220px;overflow:auto">Chưa có tin nhắn.</div><div style="display:flex;gap:8px;margin-top:10px"><input class="field" id="chatInput" maxlength="500" placeholder="Nhắn tin với mọi người…"><button class="primary-button" id="sendChatBtn">Gửi</button></div></section>`;
+      if (cloudUser) loadPublicRooms();
+      if (activeRoom) renderActiveRoom();
+    } else if (page === 'learning') {
+      const q = currentQuestion || chooseQuestion();
+      currentQuestion = q;
+      root.innerHTML = pageHeader('BIOLOGY LEARNING CENTER', 'Học tập Sinh học', '12 câu hỏi mẫu theo mức độ THPT, có giải thích sau khi trả lời.', '<span class="tag">+25 EXP / câu đúng</span>') + `
+        <section class="content-card quiz-card"><div class="quiz-topline"><span>${escapeHTML(q.topic)} · ${escapeHTML(q.level)}</span><span>Câu ${quizCount + 1}</span></div><div class="quiz-progress"><i style="width:${Math.min(100, ((quizCount % 10) + 1) * 10)}%"></i></div><h2 class="quiz-question">${escapeHTML(q.question)}</h2><div class="answer-list">${q.options.map((option, i) => `<button class="answer-option" data-answer="${i}" ${quizAnswered ? 'disabled' : ''}>${String.fromCharCode(65 + i)}. ${escapeHTML(option)}</button>`).join('')}</div><div id="quizExplanation"></div><div class="quiz-foot"><span class="status-line">📚 Đúng: ${state.pet.quizCorrect} / ${state.pet.quizAttempts}</span><button class="primary-button" id="nextQuestionBtn" ${quizAnswered ? '' : 'disabled'}>${quizAnswered ? 'Câu tiếp theo →' : 'Chọn đáp án để tiếp tục'}</button></div></section>`;
+      if (quizAnswered) showQuizFeedback();
+    } else if (page === 'store') {
+      root.innerHTML = pageHeader('ITEM SHOP', 'Cửa hàng', 'Mua chủ đề môi trường bằng xu trong game.', `<span class="tag">★ ${numberFormat(state.player.coins)} xu</span>`) + `<div class="card-grid">${shopItems.map((item) => {
+        const owned = state.pet.owned.includes(item.id);
+        return `<article class="content-card"><div class="theme-swatch ${item.swatch}"></div><h3>${escapeHTML(item.name)}</h3><p>${escapeHTML(item.desc)}</p><div class="card-meta"><span class="tag">${owned ? (state.pet.theme === item.id ? 'Đang trang bị' : 'Đã sở hữu') : item.rarity}</span><span class="shop-price">★ ${item.price === 0 ? 'Miễn phí' : item.price}</span></div><button class="${owned ? 'outline-button' : 'primary-button'}" data-buy="${item.id}" style="margin-top:12px;width:100%">${owned ? (state.pet.theme === item.id ? 'Đang sử dụng' : 'Trang bị') : 'Mua vật phẩm'}</button></article>`;
+      }).join('')}</div>`;
+    } else if (page === 'collection') {
+      if (!state.identity || state.identity.mode !== 'cloud') window.PetriState.syncMorphologyUnlocks(state);
+      const morphs = window.PetriState.MORPHOLOGIES;
+      const ownedCount = state.pet.ownedMorphologies.length;
+      root.innerHTML = pageHeader('MORPHOLOGY ARCHIVE', 'Bộ sưu tập hình thái', 'Sưu tầm hình thái độc lập với Player Level và Pet Level. Xem thử mô hình 3D trước khi trang bị.', `<span class="tag">${ownedCount} / ${morphs.length} hình thái</span>`) + `
+        <section class="content-card" style="margin-bottom:16px"><div class="panel-heading"><div class="panel-title"><span class="panel-icon">🧬</span><div><h2>Hình thái đang trang bị</h2><small id="collectionEquippedName">${escapeHTML((morphs.find((m) => m.id === state.pet.morphology) || morphs[0]).name)}</small></div></div><span class="tag">Pet Level ${state.pet.level}</span></div><p>Level giúp mở khóa điều kiện mới; hình thái là vật phẩm sưu tập có thể thay đổi độc lập bất cứ lúc nào.</p></section>
+        <div class="card-grid">${morphs.map((item) => {
+          const owned = state.pet.ownedMorphologies.includes(item.id);
+          const eligible = window.PetriState.canUnlockMorphology(state, item.id);
+          const equipped = state.pet.morphology === item.id;
+          return `<article class="content-card morphology-card"><div class="morphology-art ${item.id}">${item.icon}</div><div class="card-meta"><span class="rarity-tag">${escapeHTML(item.rarity)}</span><span class="tag">${owned ? (equipped ? 'Đang trang bị' : 'Đã sở hữu') : 'Chưa mở khóa'}</span></div><h3>${escapeHTML(item.name)}</h3><p>${escapeHTML(item.description)}</p><small class="morph-unlock-hint">${owned ? 'Đã có trong bộ sưu tập' : escapeHTML(item.unlock)}</small><div class="morphology-actions"><button class="outline-button" data-morph-preview="${item.id}">Xem 3D</button>${owned ? `<button class="primary-button" data-morph-equip="${item.id}" ${equipped ? 'disabled' : ''}>${equipped ? 'Đang dùng' : 'Trang bị'}</button>` : `<button class="primary-button" data-morph-unlock="${item.id}" ${eligible ? '' : 'disabled'}>${eligible ? 'Mở khóa' : 'Chưa đủ điều kiện'}</button>`}</div></article>`;
+        }).join('')}</div>`;
+    } else if (page === 'achievements') {
+      const all = [
+        ['first-hello', 'Lời chào đầu tiên', 'Tương tác với nấm men lần đầu.', '👋'],
+        ['first-feed', 'Người chăm sóc đầu tiên', 'Cho nấm men ăn lần đầu tiên.', '💧'],
+        ['young-biologist', 'Nhà sinh học trẻ', 'Trả lời đúng 10 câu hỏi Sinh học.', '🧬'],
+        ['care-master', 'Bậc thầy chăm sóc', 'Cho nấm men ăn 50 lần.', '🏅']
+      ];
+      root.innerHTML = pageHeader('ACHIEVEMENTS', 'Thành tựu', 'Những cột mốc được lưu trong hồ sơ tiến trình.', `<span class="tag">${state.achievements.length} / ${all.length} đã mở</span>`) + `<div class="card-grid">${all.map(([id, title, desc, icon]) => card(state.achievements.includes(id) ? icon : '🔒', title, desc, `<span class="tag">${state.achievements.includes(id) ? 'Đã mở khóa' : 'Chưa đạt'}</span>`)).join('')}</div>`;
+    } else if (page === 'settings') {
+      const config = readSupabaseConfig();
+      root.innerHTML = pageHeader('PREFERENCES', 'Cài đặt', 'Tùy chỉnh chăm sóc, hiệu ứng và kết nối Supabase.', '<span class="tag">Lưu tự động trên thiết bị</span>') + `<div class="settings-grid">
+        <section class="content-card"><div class="big-card-icon">🌙</div><h3>Lịch ngủ nấm men</h3><p>Thời gian ngủ được trừ khỏi bộ đếm đói và suy yếu.</p><div class="setting-row"><div><b>Cho phép ngủ tự động</b><small>Giảm nhu cầu chăm sóc trong giờ ngủ</small></div><button class="toggle ${state.pet.sleepEnabled ? 'on' : ''}" id="sleepToggle" aria-pressed="${state.pet.sleepEnabled}"></button></div><div class="field-row"><div><label class="field-label" for="sleepStart">Giờ đi ngủ</label><select class="field" id="sleepStart">${hourOptions(state.pet.sleepStartHour)}</select></div><div><label class="field-label" for="sleepEnd">Giờ thức dậy</label><select class="field" id="sleepEnd">${hourOptions(state.pet.sleepEndHour)}</select></div></div><div class="setting-row"><div><b>Nhắc chăm sóc</b><small>Thông báo khi trang đang mở</small></div><button class="toggle ${state.pet.remindersEnabled ? 'on' : ''}" id="reminderToggle" aria-pressed="${state.pet.remindersEnabled}"></button></div></section>
+        <section class="content-card"><div class="big-card-icon">✨</div><h3>Hiệu ứng & trải nghiệm</h3><p>Điều chỉnh hiệu suất trên điện thoại và thiết bị cấu hình thấp.</p><div class="setting-row"><div><b>Âm thanh giao diện</b><small>Âm thanh phản hồi khi tương tác</small></div><button class="toggle ${state.settings.sound ? 'on' : ''}" id="soundToggle" aria-pressed="${state.settings.sound}"></button></div><div class="setting-row"><div><b>Giảm chuyển động</b><small>Hạn chế hoạt ảnh không cần thiết</small></div><button class="toggle ${state.settings.reducedMotion ? 'on' : ''}" id="motionToggle" aria-pressed="${state.settings.reducedMotion}"></button></div><div class="setting-row"><div><b>Hạt ánh sáng môi trường</b><small>Tắt để giảm tải hiệu ứng</small></div><button class="toggle ${state.settings.particles ? 'on' : ''}" id="particleToggle" aria-pressed="${state.settings.particles}"></button></div><div class="setting-row"><div><b>Chất lượng đồ họa</b><small>Tự điều chỉnh mật độ hiệu ứng</small></div><select class="field" id="qualityPreset" style="width:145px"><option value="auto" ${(state.settings.quality || 'auto') === 'auto' ? 'selected' : ''}>Tự động</option><option value="low" ${state.settings.quality === 'low' ? 'selected' : ''}>Thấp</option><option value="medium" ${state.settings.quality === 'medium' ? 'selected' : ''}>Trung bình</option><option value="high" ${state.settings.quality === 'high' ? 'selected' : ''}>Cao</option></select></div></section>
+        <section class="content-card"><div class="big-card-icon">☁️</div><h3>Kết nối Supabase</h3><p>Chỉ dùng Project URL và anon/public key. Tuyệt đối không nhập Service Role Key ở frontend.</p><label class="field-label" for="supabaseUrl">Project URL</label><input class="field" id="supabaseUrl" type="url" placeholder="https://your-project.supabase.co" value="${escapeHTML(config.url || '')}"><label class="field-label" for="supabaseAnon">Anon / Publishable key</label><input class="field" id="supabaseAnon" type="password" placeholder="sb_publishable_… hoặc anon key" value="${escapeHTML(config.anonKey || '')}"><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px"><button class="primary-button" id="saveSupabaseBtn">Lưu cấu hình</button><button class="outline-button" id="checkSupabaseBtn">Kiểm tra SDK</button></div><div class="cloud-status ${cloudStatusKind === 'ok' ? 'ok' : cloudStatusKind === 'error' ? 'error' : ''}" id="cloudStatusMessage">${escapeHTML(cloudStatusText)}${cloudError ? `<br>${escapeHTML(cloudError)}` : ''}</div></section>
+        <section class="content-card"><div class="big-card-icon">🔐</div><h3>Tài khoản</h3><p>Đăng nhập để dùng Auth, lưu pet state và các RPC đã khai báo trong migration.</p><label class="field-label" for="authEmail">Email</label><input class="field" id="authEmail" type="email" autocomplete="username" placeholder="ban@example.com"><label class="field-label" for="authPassword">Mật khẩu</label><input class="field" id="authPassword" type="password" autocomplete="current-password" placeholder="Tối thiểu 8 ký tự"><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px"><button class="primary-button" id="signInBtn">Đăng nhập</button><button class="outline-button" id="signUpBtn">Tạo tài khoản</button><button class="outline-button" id="signOutBtn" ${cloudUser ? '' : 'disabled'}>Đăng xuất</button></div><div class="cloud-status ${cloudUser ? 'ok' : ''}" id="authStatusMessage">${cloudUser ? `Đã đăng nhập: ${escapeHTML(cloudUser.email || cloudUser.id)}` : 'Chưa đăng nhập. Ở chế độ demo, tiến trình được lưu trên thiết bị này.'}</div></section>
+      </div>`;
+    } else if (page === 'more') {
+      root.innerHTML = pageHeader('MORE FROM PETRIBIO', 'Khám phá thêm', 'Nhật ký chăm sóc, hướng dẫn và thông tin phiên bản.', '<span class="tag">Build 5.0.0</span>') + `<div class="card-grid">${card('📖','Nhật ký nấm men','Lưu mốc chăm sóc, lần tiến hóa và kỷ niệm.','<span class="tag">Đang phát triển</span>')}${card('📸','Khoảnh khắc Petri','Chụp lại mô hình 3D và môi trường hiện tại.','<span class="tag">Đang phát triển</span>')}${card('🎉','Sự kiện theo mùa','Sự kiện Tết, mùa hè và ngày hội Sinh học.','<span class="tag">Đang phát triển</span>')}</div><section class="content-card" style="margin-top:16px"><h3>Thông tin runtime</h3><p>CSS 3D Renderer · HTML layers · perspective / preserve-3d · Canvas 2D particles · Supabase JS v2 (tùy cấu hình).</p><div class="cloud-status" id="runtimeInfo">Đang xác định renderer…</div><button class="outline-button" id="showTestReportBtn" style="margin-top:12px">Xem giới hạn kiểm thử</button></section>`;
+      window.setTimeout(() => { const el = $('#runtimeInfo'); if (el) el.textContent = scene ? `Renderer: CSS 3D · ${scene.particles} particles · responsive Petri scene.` : 'Renderer chưa khởi tạo.'; }, 50);
+    }
+  }
+  function hourOptions(selected) {
+    return Array.from({ length: 24 }, (_, h) => `<option value="${h}" ${h === Number(selected) ? 'selected' : ''}>${String(h).padStart(2, '0')}:00</option>`).join('');
+  }
+  function chooseQuestion() {
+    const pool = window.PetriQuiz || [];
+    if (!pool.length) return { id: 'bio-001', topic: 'Sinh học', level: 'Cơ bản', question: 'Protein được cấu tạo từ đơn phân nào?', options: ['Amino acid', 'Glucose', 'Nucleotide', 'Glycerol'], correct: 0, explanation: 'Protein được cấu tạo từ các amino acid.' };
+    const candidates = pool.filter((q) => !window.__recentQuestions || !window.__recentQuestions.includes(q.id));
+    const selected = (candidates.length ? candidates : pool)[Math.floor(Math.random() * (candidates.length || pool.length))];
+    window.__recentQuestions = [...(window.__recentQuestions || []), selected.id].slice(-5);
+    return selected;
+  }
+  function showQuizFeedback() {
+    const slot = $('#quizExplanation');
+    if (!slot || !currentQuestion) return;
+    const answer = currentQuestion.correct;
+    $$('.answer-option').forEach((button) => {
+      const i = Number(button.dataset.answer);
+      if (i === answer) button.classList.add('correct');
+      else if (button.dataset.selected === 'true') button.classList.add('wrong');
+      button.disabled = true;
+    });
+    slot.innerHTML = `<div class="quiz-explanation"><b>${$('#quizExplanation').dataset.correct === 'true' ? 'Chính xác! +25 EXP, +3 xu.' : 'Chưa chính xác.'}</b><br>${escapeHTML(currentQuestion.explanation)}</div>`;
+  }
+  function renderState() {
+    const now = Date.now();
+    if (!state.identity || state.identity.mode !== 'cloud') window.PetriState.syncMorphologyUnlocks(state);
+    const d = window.PetriState.derive(state, now);
+    const p = state.pet;
+    const player = state.player;
+    const morphology = window.PetriState.MORPHOLOGIES.find((item) => item.id === p.morphology) || window.PetriState.MORPHOLOGIES[0];
+    $('#playerName').textContent = player.name || 'Nhà sinh học trẻ';
+    $('#playerLevel').textContent = `Lv. ${player.level}`;
+    $('#xpText').textContent = `EXP ${numberFormat(player.xp)} / ${numberFormat(player.xpToNext)}`;
+    $('#xpBar').style.width = `${Math.min(100, (player.xp / Math.max(1, player.xpToNext)) * 100)}%`;
+    $('#glucoseValue').textContent = numberFormat(player.glucose);
+    $('#coinValue').textContent = numberFormat(player.coins);
+    $('#petNameHeading').textContent = p.name;
+    $('#petSpecies').textContent = `${morphology.name} · ${p.name}`;
+    $('#petStageTag').textContent = `PET LEVEL ${p.level}`;
+    $('#petLevelValue').textContent = String(p.level);
+    $('#petXpText').textContent = `EXP ${numberFormat(p.xp)} / ${numberFormat(p.xpToNext)}`;
+    $('#petXpBar').style.width = `${Math.min(100, (p.xp / Math.max(1, p.xpToNext)) * 100)}%`;
+    $('#petMorphologyName').textContent = morphology.name;
+    const nextMorph = window.PetriState.MORPHOLOGIES.find((item) => !p.ownedMorphologies.includes(item.id));
+    $('#petNextReward').textContent = nextMorph ? `Tiếp theo: ${nextMorph.name}` : 'Đã khám phá mọi hình thái';
+    $('#evolutionHint').textContent = `Còn ${Math.max(0, p.xpToNext - p.xp)} EXP để Pet lên Level ${p.level + 1}.`;
+    const moodText = d.asleep ? 'Đang ngủ' : d.mood;
+    $('#petMoodLabel').textContent = `${p.name} ${d.asleep ? 'đang ngủ ngon' : d.mood.toLowerCase()}`;
+    $('#moodChip').textContent = `${d.asleep ? '😴' : d.mood === 'Vui vẻ' ? '😊' : d.mood === 'Đói' ? '🥺' : d.mood === 'Nguy cấp' ? '🆘' : '😔'} ${moodText}`;
+    const setMeter = (key, value) => { $(`#${key}Value`).textContent = `${Math.round(value)}%`; $(`#${key}Bar`).style.width = `${Math.max(0, Math.min(100, value))}%`; };
+    setMeter('energy', d.energy); setMeter('health', d.health); setMeter('fullness', d.fullness);
+    const elapsed = d.activeHours;
+    $('#careTimer').textContent = elapsed < 0.1 ? 'Vừa được chăm sóc' : `${elapsed.toFixed(1)} giờ hoạt động từ bữa gần nhất`;
+    $('#wakeBtn').hidden = !(d.asleep && !d.awakeEarly);
+    const cooldown = Math.max(0, Number(p.nextFeedAt || 0) - now);
+    const canFeed = cooldown <= 0 && state.player.glucose > 0;
+    const feedBtn = $('#feedBtn'); feedBtn.disabled = !canFeed;
+    $('#feedButtonSub').textContent = !state.player.glucose ? 'Hết Glucose' : cooldown > 0 ? `Lần tiếp theo sau ${window.PetriState.formatDuration(cooldown)}` : 'Nuôi dưỡng nấm men';
+    $('#cooldownLabel').textContent = cooldown > 0 ? `Chờ ${window.PetriState.formatDuration(cooldown)}` : state.player.glucose > 0 ? 'Sẵn sàng' : 'Hết Glucose';
+    $('#dailyFeedProgress').textContent = `${Math.min(3, state.progress.dailyFeeds)} / 3`;
+    $('#dailyFeedBar').style.width = `${Math.min(100, (state.progress.dailyFeeds / 3) * 100)}%`;
+    if (scene) {
+      scene.setMood(moodText);
+      scene.setTheme(p.theme);
+      if (lastSceneLevel !== p.level) {
+        const previousLevel = lastSceneLevel;
+        scene.setEvolutionStage(p.level);
+        if (previousLevel !== null && p.level > previousLevel) scene.playAction('evolve');
+        lastSceneLevel = p.level;
+      }
+      if (lastSceneMorphology !== p.morphology) {
+        scene.setMorphology(p.morphology || 'classic');
+        lastSceneMorphology = p.morphology || 'classic';
+      }
+    }
+    const sleepState = d.asleep;
+    if (scene && sleepState !== lastSleep) { scene.playAction(sleepState ? 'sleep' : 'wake'); lastSleep = sleepState; }
+    maybeNotify(d, now);
+  }
+  function maybeNotify(derived, now) {
+    if (!state.pet.remindersEnabled) return;
+    const threshold = derived.activeHours >= 24 ? 24 : derived.activeHours >= 16 ? 16 : derived.activeHours >= 8 ? 8 : 0;
+    if (!threshold) return;
+    const key = `${state.pet.lastFedAt}:${threshold}`;
+    if (reminderSentFor === key) return;
+    reminderSentFor = key;
+    const msg = threshold === 24 ? 'Mây đang ở trạng thái nguy cấp. Hãy cho ăn và để Mây nghỉ ngơi.' : threshold === 16 ? 'Mây đang suy yếu nghiêm trọng. Hãy ghé thăm và chăm sóc.' : 'Mây bắt đầu đói. Một bữa Glucose sẽ giúp Mây khỏe hơn.';
+    if ('Notification' in window && Notification.permission === 'granted' && document.hidden) new Notification('PetriBio Lab · Mây cần bạn', { body: msg });
+    else toast('Mây cần được chăm sóc', msg, 'info');
+  }
+  function syncState() { window.PetriState.save(state); renderState(); }
+  function feedLocal() {
+    const result = window.PetriState.feed(state, Date.now());
+    if (!result.ok) {
+      const now = Date.now();
+      if (now - lastFeedErrorAt > 1000) {
+        lastFeedErrorAt = now;
+        toast(result.reason === 'no-glucose' ? 'Đã hết Glucose' : 'Mây cần chờ một chút', result.reason === 'no-glucose' ? 'Mở cửa hàng để bổ sung dinh dưỡng.' : `Lần nhỏ tiếp theo sau ${window.PetriState.formatDuration(result.wait)}.`, 'info');
+      }
+      return;
+    }
+    if (scene) scene.playAction('feed');
+    $('#actionFeedback').textContent = 'Glucose đã được hấp thụ · +10 EXP';
+    toast(result.petLeveled ? 'Mây vừa lên Pet Level!' : result.playerLeveled ? 'Bạn vừa lên Player Level!' : 'Mây đã được ăn no', result.petLeveled ? 'Chu kỳ cooldown nấm men đã được reset.' : `Lần nhỏ tiếp theo sau ${result.nextCooldown / 1000} giây.`, 'success');
+    syncState();
+  }
+  async function feedCloud() {
+    if (!cloudClient || !cloudUser) return feedLocal();
+    try {
+      const { data, error } = await cloudClient.rpc('pbl_feed_pet');
+      if (error) throw error;
+      if (!data || !data.ok) {
+        if (data && data.reason === 'cooldown') toast('Mây cần chờ một chút', `Lần nhỏ tiếp theo sau ${window.PetriState.formatDuration(data.wait_ms || 0)}.`, 'info');
+        else toast('Không thể cho ăn', data && data.reason === 'no-glucose' ? 'Tài khoản đã hết Glucose.' : 'Máy chủ từ chối thao tác.', 'error');
+        return;
+      }
+      applyCloudPet(data.pet, data.player);
+      if (scene) scene.playAction('feed');
+      toast(data.leveled_up ? 'Tiến hóa cấp độ mới!' : 'Đã đồng bộ bữa ăn', '+10 EXP · Kết quả được xác thực bởi PostgreSQL.', 'success');
+      renderState();
+    } catch (error) {
+      toast('Lỗi Supabase', error.message || 'Không thể gọi RPC pbl_feed_pet.', 'error');
+    }
+  }
+  function applyCloudPet(row, playerRow, morphologyRows) {
+    if (!row) return;
+    state.identity = { mode: 'cloud', userId: cloudUser ? cloudUser.id : null };
+    if (playerRow) {
+      state.player.level = Number(playerRow.player_level || 1);
+      state.player.xp = Number(playerRow.player_exp || 0);
+      state.player.xpToNext = Number(playerRow.player_exp_to_next || 100);
+    }
+    state.player.glucose = Number(row.glucose);
+    state.player.coins = Number(row.coins);
+    Object.assign(state.pet, {
+      name: row.pet_name || 'Mây', level: Number(row.level || 1), xp: Number(row.exp || 0), xpToNext: Number(row.exp_to_next || 100),
+      energy: Number(row.energy), health: Number(row.health), fullness: Number(row.fullness),
+      feedCountThisLevel: row.feed_count_this_level || 0,
+      nextFeedAt: row.next_feed_at ? new Date(row.next_feed_at).getTime() : 0,
+      lastFedAt: row.last_fed_at ? new Date(row.last_fed_at).getTime() : Date.now(),
+      sleepEnabled: row.sleep_enabled,
+      sleepStartHour: row.sleep_start_hour,
+      sleepEndHour: row.sleep_end_hour,
+      wakeEarlyUntil: row.wake_early_until ? new Date(row.wake_early_until).getTime() : 0,
+      remindersEnabled: row.reminders_enabled,
+      theme: row.equipped_theme || 'theme-lab',
+      morphology: row.equipped_morphology || 'classic',
+      owned: row.owned_cosmetics || ['theme-lab'],
+      ownedMorphologies: Array.isArray(morphologyRows) ? morphologyRows.map((entry) => entry.morphology_id) : (state.pet.ownedMorphologies || ['classic'])
+    });
+    if (!state.pet.ownedMorphologies.includes('classic')) state.pet.ownedMorphologies.unshift('classic');
+    state.pet.totalFeeds = Number(row.total_feeds || 0);
+    state.pet.quizCorrect = Number(row.total_quiz_correct || 0);
+    window.PetriState.save(state);
+  }
+
+  function readSupabaseConfig() {
+    try { return JSON.parse(localStorage.getItem(window.PetriConfig.supabaseKey) || '{}'); }
+    catch (_) { return {}; }
+  }
+  function saveSupabaseConfig(url, anonKey) {
+    const config = { url: String(url || '').trim().replace(/\/$/, ''), anonKey: String(anonKey || '').trim() };
+    if (!/^https:\/\/[a-z0-9-]+\.supabase\.co$/i.test(config.url)) throw new Error('Project URL phải có dạng https://<project-ref>.supabase.co');
+    if (config.anonKey.length < 20) throw new Error('Anon / Publishable key chưa hợp lệ. Không dùng Service Role Key.');
+    localStorage.setItem(window.PetriConfig.supabaseKey, JSON.stringify(config));
+    return config;
+  }
+  async function ensureSupabaseSdk() {
+    if (window.supabase && typeof window.supabase.createClient === 'function') return true;
+    if (supabaseSdkPromise) return supabaseSdkPromise;
+    supabaseSdkPromise = new Promise((resolve, reject) => {
+      const script = document.createElement('script');
+      script.src = window.PetriConfig.supabaseCdn;
+      script.async = true;
+      script.onload = () => window.supabase && typeof window.supabase.createClient === 'function' ? resolve(true) : reject(new Error('Supabase SDK tải xong nhưng không có createClient.'));
+      script.onerror = () => reject(new Error('Không tải được Supabase JS SDK.'));
+      document.head.appendChild(script);
+    }).catch((error) => { supabaseSdkPromise = null; throw error; });
+    return supabaseSdkPromise;
+  }
+  async function initSupabase() {
+    const config = readSupabaseConfig();
+    if (!config.url || !config.anonKey) { setCloudStatus('Chưa cấu hình Supabase · Dữ liệu lưu trên thiết bị', 'demo'); return; }
+    try {
+      await ensureSupabaseSdk();
+      if (authSubscription && authSubscription.unsubscribe) authSubscription.unsubscribe();
+      cloudClient = window.supabase.createClient(config.url, config.anonKey, { auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true } });
+      const { data, error } = await cloudClient.auth.getSession();
+      if (error) throw error;
+      cloudUser = data.session ? data.session.user : null;
+      if (cloudUser) await hydrateCloudUser();
+      setCloudStatus(cloudUser ? `Đã xác thực ${cloudUser.email || cloudUser.id}.` : 'Supabase SDK đã khởi tạo; chưa đăng nhập nên gameplay đang dùng dữ liệu demo.', cloudUser ? 'ok' : 'demo');
+      const listener = cloudClient.auth.onAuthStateChange((_event, session) => {
+        cloudUser = session ? session.user : null;
+        // Defer database calls out of the auth callback to avoid holding Supabase's auth lock.
+        window.setTimeout(async () => {
+          if (cloudUser) {
+            try { await hydrateCloudUser(); setCloudStatus('Đã đăng nhập và tải hồ sơ từ Supabase.', 'ok'); }
+            catch (e) { cloudError = e.message; setCloudStatus('Đăng nhập thành công nhưng chưa đọc được pet state.', 'error'); }
+          } else {
+            state = window.PetriState.load();
+            setCloudStatus('Đã đăng xuất · trở về tiến trình khách riêng trên thiết bị.', 'demo');
+            lastSceneLevel = null; lastSceneMorphology = null;
+          }
+          renderState();
+          if (page === 'settings') renderDynamicPage();
+        }, 0);
+      });
+      authSubscription = listener.data && listener.data.subscription;
+    } catch (error) {
+      cloudClient = null; cloudUser = null; cloudError = error.message || String(error);
+      setCloudStatus('Không thể khởi tạo kết nối Supabase.', 'error');
+    }
+  }
+  async function hydrateCloudUser() {
+    if (!cloudClient || !cloudUser) return;
+    const { error: ensureError } = await cloudClient.rpc('pbl_ensure_player');
+    if (ensureError) throw ensureError;
+    const [{ data: pet, error: petError }, { data: profile, error: profileError }, { data: playerProgress, error: progressionError }, { data: morphologyRows, error: morphologyError }] = await Promise.all([
+      cloudClient.from('pbl_pet_states').select('*').eq('player_id', cloudUser.id).single(),
+      cloudClient.from('pbl_profiles').select('display_name, username').eq('id', cloudUser.id).single(),
+      cloudClient.from('pbl_player_progression').select('player_level, player_exp, player_exp_to_next').eq('player_id', cloudUser.id).single(),
+      cloudClient.from('pbl_user_morphologies').select('morphology_id').eq('player_id', cloudUser.id)
+    ]);
+    if (petError) throw petError;
+    if (profileError) throw profileError;
+    if (progressionError) throw new Error(`Thiếu migration progression 0002: ${progressionError.message}`);
+    if (morphologyError) throw new Error(`Thiếu migration morphology 0002: ${morphologyError.message}`);
+    applyCloudPet(pet, playerProgress, morphologyRows);
+    state.player.name = profile.display_name || profile.username || 'Nhà sinh học trẻ';
+  }
+  async function answerQuestion(index) {
+    if (!currentQuestion || quizAnswered) return;
+    const isCorrect = index === currentQuestion.correct;
+    const chosen = $(`[data-answer="${index}"]`);
+    if (chosen) chosen.dataset.selected = 'true';
+    let message = isCorrect ? 'Chính xác! +25 EXP, +3 xu.' : 'Chưa chính xác.';
+    if (cloudClient && cloudUser) {
+      try {
+        const { data, error } = await cloudClient.rpc('pbl_submit_quiz_answer', { p_question_id: currentQuestion.id, p_answer_index: index });
+        if (error) throw error;
+        state.pet.quizAttempts += 1;
+        if (data && data.pet) applyCloudPet(data.pet, data.player);
+        if (data && data.correct) message = 'Chính xác! +25 EXP, +3 xu (máy chủ xác nhận).';
+        else message = 'Chưa chính xác. Đáp án đã được ghi nhận.';
+      } catch (error) {
+        toast('Không ghi được kết quả cloud', error.message || 'RPC quiz lỗi.', 'error');
+        return;
+      }
+    } else window.PetriState.submitAnswer(state, isCorrect);
+    quizAnswered = true; quizCount += 1;
+    $$('.answer-option').forEach((button) => {
+      const i = Number(button.dataset.answer);
+      if (i === currentQuestion.correct) button.classList.add('correct');
+      else if (i === index) button.classList.add('wrong');
+      button.disabled = true;
+    });
+    $('#quizExplanation').dataset.correct = String(isCorrect);
+    $('#quizExplanation').innerHTML = `<div class="quiz-explanation"><b>${escapeHTML(message)}</b><br>${escapeHTML(currentQuestion.explanation)}</div>`;
+    $('#nextQuestionBtn').disabled = false;
+    $('#nextQuestionBtn').textContent = 'Câu tiếp theo →';
+    renderState();
+  }
+  async function unlockMorphology(itemId) {
+    const item = window.PetriState.MORPHOLOGIES.find((entry) => entry.id === itemId);
+    if (!item) return;
+    if (cloudClient && cloudUser) {
+      try {
+        const { data, error } = await cloudClient.rpc('pbl_unlock_morphology', { p_morphology_id: itemId });
+        if (error) throw error;
+        if (!data || !data.ok) { toast('Chưa thể mở khóa', 'Điều kiện mở khóa chưa đạt theo dữ liệu máy chủ.', 'info'); return; }
+        const { data: rows, error: listError } = await cloudClient.from('pbl_user_morphologies').select('morphology_id').eq('player_id', cloudUser.id);
+        if (listError) throw listError;
+        state.pet.ownedMorphologies = rows.map((entry) => entry.morphology_id);
+      } catch (error) { toast('Mở khóa thất bại', error.message || 'RPC morphology lỗi.', 'error'); return; }
+    } else {
+      const result = window.PetriState.unlockMorphology(state, itemId);
+      if (!result.ok) { toast('Chưa đủ điều kiện', item.unlock, 'info'); return; }
+    }
+    renderDynamicPage();
+    toast('Đã mở khóa hình thái', item.name, 'success');
+  }
+  async function equipMorphology(itemId) {
+    const item = window.PetriState.MORPHOLOGIES.find((entry) => entry.id === itemId);
+    if (!item) return;
+    if (cloudClient && cloudUser) {
+      try {
+        const { data, error } = await cloudClient.rpc('pbl_equip_morphology', { p_morphology_id: itemId });
+        if (error) throw error;
+        if (!data || !data.ok) throw new Error('Hình thái chưa thuộc bộ sưu tập của tài khoản.');
+        state.pet.morphology = itemId;
+      } catch (error) { toast('Không thể trang bị', error.message || 'RPC equip morphology lỗi.', 'error'); return; }
+    } else {
+      const result = window.PetriState.equipMorphology(state, itemId);
+      if (!result.ok) { toast('Hình thái đang khóa', 'Mở khóa trước khi trang bị.', 'info'); return; }
+    }
+    lastSceneMorphology = null;
+    if (scene) scene.setMorphology(itemId);
+    lastSceneMorphology = itemId;
+    renderState(); renderDynamicPage();
+    toast('Đã trang bị hình thái', item.vi, 'success');
+  }
+
+  async function buyItem(itemId) {
+    const item = shopItems.find((x) => x.id === itemId);
+    if (!item) return;
+    if (cloudClient && cloudUser) {
+      try {
+        const { data, error } = await cloudClient.rpc('pbl_buy_cosmetic', { p_item_id: item.id });
+        if (error) throw error;
+        if (data && data.pet) applyCloudPet(data.pet, data.player);
+        toast('Đã cập nhật bộ sưu tập', 'Giao dịch được xử lý bởi backend.', 'success');
+      } catch (error) { toast('Giao dịch thất bại', error.message || 'Không thể mua vật phẩm.', 'error'); return; }
+    } else {
+      const result = window.PetriState.purchase(state, item);
+      if (!result.ok) { toast('Chưa đủ xu', `Bạn cần ${item.price - state.player.coins} xu nữa.`, 'error'); return; }
+      toast(result.equipped ? 'Đã trang bị chủ đề' : 'Đã mua vật phẩm', item.name, 'success');
+    }
+    renderState(); renderDynamicPage();
+  }
+  async function connectCloudFromSettings() {
+    try {
+      const config = saveSupabaseConfig($('#supabaseUrl').value, $('#supabaseAnon').value);
+      cloudError = '';
+      await initSupabase();
+      if (page === 'settings') renderDynamicPage();
+      toast('Đã lưu cấu hình', 'Đang kiểm tra SDK. Việc này chưa xác nhận migration hoặc realtime.', 'success');
+    } catch (error) {
+      cloudError = error.message;
+      setCloudStatus(error.message, 'error');
+      const status = $('#cloudStatusMessage'); if (status) { status.className = 'cloud-status error'; status.textContent = error.message; }
+    }
+  }
+  async function checkCloudSDK() {
+    const config = readSupabaseConfig();
+    if (!config.url || !config.anonKey) { toast('Thiếu cấu hình', 'Hãy lưu Project URL và anon key trước.', 'error'); return; }
+    try {
+      await ensureSupabaseSdk();
+      const probe = window.supabase.createClient(config.url, config.anonKey);
+      const { data, error } = await probe.auth.getSession();
+      if (error) throw error;
+      toast('Supabase SDK sẵn sàng', data.session ? 'Đã tìm thấy session. Điều này chưa thay thế kiểm thử database.' : 'SDK khởi tạo được; chưa có session đăng nhập.', 'success');
+    } catch (error) { toast('Không thể khởi tạo SDK', error.message || String(error), 'error'); }
+  }
+  async function signInOrUp(mode) {
+    if (!cloudClient) { toast('Chưa cấu hình Supabase', 'Lưu Project URL và anon key trước khi đăng nhập.', 'error'); return; }
+    const email = $('#authEmail') && $('#authEmail').value.trim();
+    const password = $('#authPassword') && $('#authPassword').value;
+    if (!email || !password || password.length < 8) { toast('Thông tin chưa hợp lệ', 'Nhập email và mật khẩu tối thiểu 8 ký tự.', 'error'); return; }
+    try {
+      const result = mode === 'signup'
+        ? await cloudClient.auth.signUp({ email, password, options: { data: { display_name: email.split('@')[0] } } })
+        : await cloudClient.auth.signInWithPassword({ email, password });
+      if (result.error) throw result.error;
+      if (mode === 'signup' && !result.data.session) toast('Đã tạo yêu cầu đăng ký', 'Hãy xác minh email theo cấu hình Auth của Supabase.', 'success');
+      else toast('Đăng nhập thành công', 'Đang tải hồ sơ nấm men từ PostgreSQL.', 'success');
+    } catch (error) { toast('Đăng nhập không thành công', error.message || String(error), 'error'); }
+  }
+  async function sendFriendRequest() {
+    if (!cloudClient || !cloudUser) { toast('Cần đăng nhập', 'Lời mời kết bạn cần Supabase Auth.', 'error'); return; }
+    const code = ($('#friendCodeField').value || '').trim().toUpperCase();
+    if (!/^[A-F0-9]{8}$/.test(code)) { $('#friendFeedback').textContent = 'Mã kết bạn gồm 8 ký tự A–F và 0–9.'; return; }
+    try {
+      const { data, error } = await cloudClient.rpc('pbl_send_friend_request', { p_friend_code: code });
+      if (error) throw error;
+      $('#friendFeedback').textContent = data && data.ok ? 'Đã gửi lời mời kết bạn.' : 'Máy chủ đã nhận yêu cầu.';
+      toast('Đã gửi lời mời', 'Yêu cầu được lưu trong hệ thống bạn bè.', 'success');
+    } catch (error) { $('#friendFeedback').textContent = error.message || 'Không gửi được lời mời.'; }
+  }
+  async function loadPublicRooms() {
+    const host = $('#publicRooms');
+    if (!host) return;
+    if (!cloudClient || !cloudUser) { host.textContent = 'Cần đăng nhập để tải phòng công khai.'; return; }
+    host.textContent = 'Đang tải…';
+    try {
+      const { data, error } = await cloudClient.from('pbl_petri_rooms').select('id,name,invite_code,capacity,host_id,created_at').eq('is_public', true).eq('status', 'open').order('created_at', { ascending: false }).limit(12);
+      if (error) throw error;
+      if (!data || !data.length) { host.textContent = 'Hiện chưa có phòng công khai nào.'; return; }
+      host.innerHTML = data.map((room) => `<div class="setting-row"><div><b>${escapeHTML(room.name)}</b><small>Mã ${escapeHTML(room.invite_code)} · tối đa ${room.capacity} người</small></div><button class="outline-button" data-join-code="${escapeHTML(room.invite_code)}">Tham gia</button></div>`).join('');
+    } catch (error) { host.textContent = `Không tải được phòng: ${error.message || error}`; }
+  }
+  async function joinRoom(code) {
+    if (!cloudClient || !cloudUser) { toast('Cần đăng nhập', 'Petri chung yêu cầu Supabase Auth.', 'error'); return; }
+    try {
+      const { data, error } = await cloudClient.rpc('pbl_join_room', { p_invite_code: code.toUpperCase() });
+      if (error) throw error;
+      activeRoom = data;
+      await subscribeRoom(activeRoom);
+      renderActiveRoom();
+      toast('Đã tham gia phòng', activeRoom.name, 'success');
+      renderDynamicPage();
+    } catch (error) { toast('Không thể tham gia phòng', error.message || String(error), 'error'); }
+  }
+  async function createRoom() {
+    if (!cloudClient || !cloudUser) { toast('Cần đăng nhập', 'Tạo Petri chung cần Supabase Auth.', 'error'); return; }
+    const name = $('#roomNameField').value.trim();
+    const capacity = Number($('#roomCapacity').value);
+    const isPublic = $('#roomPrivacy').value === 'true';
+    try {
+      const { data, error } = await cloudClient.rpc('pbl_create_room', { p_name: name, p_is_public: isPublic, p_capacity: capacity });
+      if (error) throw error;
+      activeRoom = data;
+      await subscribeRoom(activeRoom);
+      renderDynamicPage(); renderActiveRoom();
+      toast('Đã tạo phòng Petri', `Mã mời: ${activeRoom.invite_code}`, 'success');
+    } catch (error) { toast('Không tạo được phòng', error.message || String(error), 'error'); }
+  }
+  async function subscribeRoom(room) {
+    if (!cloudClient || !room) return;
+    if (roomChannel) { await cloudClient.removeChannel(roomChannel); roomChannel = null; }
+    const { data, error } = await cloudClient.from('pbl_chat_messages').select('id,room_id,sender_id,content,created_at').eq('room_id', room.id).order('created_at', { ascending: true }).limit(60);
+    if (error) throw error;
+    room.__messages = data || [];
+    roomChannel = cloudClient.channel(`room:${room.id}`)
+      .on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'pbl_chat_messages', filter: `room_id=eq.${room.id}` }, (payload) => {
+        if (!activeRoom || activeRoom.id !== room.id) return;
+        const msg = payload.new;
+        if (!activeRoom.__messages) activeRoom.__messages = [];
+        if (!activeRoom.__messages.some((m) => m.id === msg.id)) activeRoom.__messages.push(msg);
+        renderChatMessages();
+      }).subscribe();
+  }
+  function renderActiveRoom() {
+    const card = $('#roomChatCard');
+    if (!card) return;
+    card.hidden = !activeRoom;
+    if (!activeRoom) return;
+    $('#activeRoomTitle').textContent = activeRoom.name;
+    $('#activeRoomInfo').textContent = `Mã ${activeRoom.invite_code} · Realtime channel room:${activeRoom.id}`;
+    renderChatMessages();
+  }
+  function renderChatMessages() {
+    const box = $('#chatMessages');
+    if (!box || !activeRoom) return;
+    const messages = activeRoom.__messages || [];
+    box.innerHTML = messages.length ? messages.map((m) => `<div style="padding:7px 9px;border-bottom:1px solid #e6eef7"><b>${m.sender_id === (cloudUser && cloudUser.id) ? 'Bạn' : `Người chơi ${escapeHTML(String(m.sender_id).slice(0, 6))}`}</b><span style="float:right;color:#91a5be;font-size:9px">${new Date(m.created_at).toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' })}</span><div style="font-size:11px;color:#58789b;margin-top:3px">${escapeHTML(m.content)}</div></div>`).join('') : 'Chưa có tin nhắn. Hãy chào mọi người!';
+    box.scrollTop = box.scrollHeight;
+  }
+  async function sendChat() {
+    if (!cloudClient || !cloudUser || !activeRoom) { toast('Chưa vào phòng', 'Hãy tham gia một phòng Petri trước.', 'error'); return; }
+    const input = $('#chatInput'); const content = input.value.trim();
+    if (!content || content.length > 500) return;
+    const nonce = (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : `${Date.now()}-${Math.random()}`;
+    const optimistic = { id: `local-${nonce}`, room_id: activeRoom.id, sender_id: cloudUser.id, content, created_at: new Date().toISOString(), client_nonce: nonce, pending: true };
+    activeRoom.__messages = activeRoom.__messages || [];
+    activeRoom.__messages.push(optimistic); renderChatMessages(); input.value = '';
+    const { data, error } = await cloudClient.from('pbl_chat_messages').insert({ room_id: activeRoom.id, sender_id: cloudUser.id, content, client_nonce: nonce }).select().single();
+    if (error) {
+      optimistic.pending = false; optimistic.failed = true;
+      renderChatMessages(); toast('Tin nhắn chưa gửi được', error.message || 'Thử lại sau.', 'error');
+    } else {
+      const index = activeRoom.__messages.findIndex((m) => m.client_nonce === nonce);
+      if (index >= 0) activeRoom.__messages[index] = data;
+      else if (!activeRoom.__messages.some((m) => m.id === data.id)) activeRoom.__messages.push(data);
+      renderChatMessages();
+    }
+  }
+  async function persistCloudCare() {
+    if (!cloudClient || !cloudUser) return;
+    const p = state.pet;
+    const { error } = await cloudClient.from('pbl_pet_states').update({
+      sleep_enabled: p.sleepEnabled,
+      sleep_start_hour: p.sleepStartHour,
+      sleep_end_hour: p.sleepEndHour,
+      wake_early_until: p.wakeEarlyUntil ? new Date(p.wakeEarlyUntil).toISOString() : null,
+      reminders_enabled: p.remindersEnabled,
+      equipped_theme: p.theme
+    }).eq('player_id', cloudUser.id);
+    if (error) toast('Không lưu được thiết lập cloud', error.message || 'RLS hoặc quyền cập nhật không cho phép.', 'error');
+  }
+  async function leaveRoom() {
+    if (!cloudClient || !cloudUser || !activeRoom) return;
+    const id = activeRoom.id;
+    try {
+      const { error } = await cloudClient.rpc('pbl_leave_room', { p_room_id: id });
+      if (error) throw error;
+      if (roomChannel) await cloudClient.removeChannel(roomChannel);
+      roomChannel = null; activeRoom = null; renderDynamicPage();
+      toast('Đã rời phòng', 'Thành viên còn lại sẽ được đồng bộ qua database.', 'success');
+    } catch (error) { toast('Không thể rời phòng', error.message || String(error), 'error'); }
+  }
+  function openRunner() {
+    runnerScore = 0;
+    showModal('Chạy khám phá', `<p>Chạm nút thu thập khi vật phẩm xuất hiện. Hoàn thành thử thách ngắn để nhận EXP trong chế độ demo.</p><div class="content-card" style="background:#f4f8ff;text-align:center"><div id="runnerObject" style="font-size:44px;margin:14px">🧬</div><b id="runnerStatus">Sẵn sàng?</b><div style="font-size:11px;color:#8aa0ba;margin-top:5px">Đã thu thập: <strong id="runnerScore">0</strong> / 5</div><button class="primary-button" id="runnerStartBtn" style="margin-top:14px">Bắt đầu</button><button class="outline-button" id="runnerCollectBtn" style="margin:14px 0 3px;display:none">Thu thập ✦</button></div>`);
+  }
+  function startRunner() {
+    runnerScore = 0;
+    $('#runnerScore').textContent = '0'; $('#runnerStatus').textContent = 'Vật phẩm đang xuất hiện…';
+    $('#runnerStartBtn').disabled = true; $('#runnerCollectBtn').style.display = 'inline-block';
+    let remaining = 18;
+    $('#runnerStatus').textContent = `Còn ${remaining} giây · Thu thập 5 vật phẩm`;
+    const btn = $('#runnerCollectBtn');
+    btn.onclick = () => { if (remaining <= 0 || runnerScore >= 5) return; runnerScore += 1; $('#runnerScore').textContent = String(runnerScore); $('#runnerObject').textContent = ['🧬','💎','🫧','🌟'][runnerScore % 4]; if (runnerScore >= 5) finishRunner(true); };
+    if (runnerTimer) clearInterval(runnerTimer);
+    runnerTimer = setInterval(() => {
+      remaining -= 1;
+      if ($('#runnerStatus')) $('#runnerStatus').textContent = `Còn ${remaining} giây · Thu thập 5 vật phẩm`;
+      if (remaining <= 0) finishRunner(runnerScore >= 5);
+    }, 1000);
+  }
+  function finishRunner(won) {
+    if (runnerTimer) clearInterval(runnerTimer); runnerTimer = null;
+    if (won) { state.player.xp += 40; state.player.coins += 5; window.PetriState.save(state); renderState(); }
+    $('#runnerStatus').textContent = won ? 'Hoàn thành! +40 EXP · +5 xu' : 'Hết thời gian. Hãy thử lại!';
+    $('#runnerStartBtn').disabled = false; $('#runnerStartBtn').textContent = 'Chơi lại';
+    $('#runnerCollectBtn').style.display = 'none';
+  }
+  function handleAction(action) {
+    const labels = { wave: 'Mây vẫy tay chào bạn!', poke: 'Mây khẽ giật mình rồi mỉm cười.', tickle: 'Mây cười khúc khích!', hug: 'Một cái ôm ấm áp dành cho Mây.', jump: 'Mây bật nhảy đầy năng lượng!', heart: 'Một trái tim bay đến Mây.', chase: 'Mây lon ton chạy một vòng!' };
+    const animation = action === 'tickle' ? 'rub' : action === 'chase' ? 'chase' : action;
+    if (scene) scene.playAction(animation);
+    window.PetriState.interact(state, action);
+    $('#actionFeedback').textContent = labels[action] || 'Mây vui vẻ tương tác cùng bạn.';
+    if (action === 'heart') $('#thoughtBubble').textContent = '♥';
+    else if (action === 'hug') $('#thoughtBubble').textContent = '♡';
+    else $('#thoughtBubble').textContent = '✦';
+    syncState();
+  }
+
+  function bootScene() {
+    try {
+      const Renderer = window.PetriRenderer || window.PetriCSS3D;
+      scene = new Renderer($('#cssPetriScene'), state.settings);
+      const result = scene.init();
+      $('#runtimeInfo') && ($('#runtimeInfo').textContent = `${result.renderer} · 3D scene · adaptive quality · compatible fallback.`);
+      scene.setMood('Vui vẻ');
+      scene.setTheme(state.pet.theme || 'theme-lab');
+      scene.setMorphology(state.pet.morphology || 'classic');
+      scene.setEvolutionStage(state.pet.level || 1);
+      renderState();
+    } catch (error) {
+      scene = null;
+      console.error('PetriBio renderer initialization failed:', error);
+      const host = $('#cssPetriScene');
+      if (host) host.innerHTML = '<div class="renderer-error"><b>Không thể dựng cảnh Petri.</b><span>Hãy tải lại trang hoặc dùng trình duyệt mới hơn.</span></div>';
+    }
+  }
+  function addEventHandlers() {
+    window.addEventListener('petribio:interaction', (event) => {
+      const detail = event.detail || {};
+      window.PetriState.interact(state, detail.type || 'tap');
+      $('#actionFeedback').textContent = detail.detail || detail.label || 'Mây vừa phản ứng với bạn.';
+      $('#thoughtBubble').textContent = detail.type === 'melt' ? '💧' : detail.type === 'heart' ? '♥' : detail.type === 'poke' ? '♡' : '✦';
+      syncState();
+    });
+    document.addEventListener('click', async (event) => {
+      const nav = event.target.closest('[data-nav]');
+      if (nav) { setPage(nav.dataset.nav); return; }
+      const action = event.target.closest('[data-action]');
+      if (action) { handleAction(action.dataset.action); return; }
+      const answer = event.target.closest('[data-answer]');
+      if (answer) { await answerQuestion(Number(answer.dataset.answer)); return; }
+      const morphPreview = event.target.closest('[data-morph-preview]');
+      if (morphPreview) {
+        const item = window.PetriState.MORPHOLOGIES.find((entry) => entry.id === morphPreview.dataset.morphPreview);
+        if (scene && item) { scene.setMorphology(item.id); lastSceneMorphology = item.id; toast('Xem trước hình thái', `${item.name} · Chỉ xem thử, chưa trang bị.`, 'info'); }
+        return;
+      }
+      const morphUnlock = event.target.closest('[data-morph-unlock]');
+      if (morphUnlock) { await unlockMorphology(morphUnlock.dataset.morphUnlock); return; }
+      const morphEquip = event.target.closest('[data-morph-equip]');
+      if (morphEquip) { await equipMorphology(morphEquip.dataset.morphEquip); return; }
+      const buy = event.target.closest('[data-buy]');
+      if (buy) { await buyItem(buy.dataset.buy); return; }
+      const join = event.target.closest('[data-join-code]');
+      if (join) { await joinRoom(join.dataset.joinCode); return; }
+      if (event.target.closest('#feedBtn')) { await feedCloud(); return; }
+      if (event.target.closest('#modalClose') || event.target.id === 'modalBackdrop') { closeModal(); return; }
+      if (event.target.closest('#fullscreenBtn')) {
+        if (!document.fullscreenElement) document.documentElement.requestFullscreen().catch(() => toast('Không hỗ trợ toàn màn hình', 'Trình duyệt đã chặn thao tác.', 'info'));
+        else document.exitFullscreen(); return;
+      }
+      if (event.target.closest('#mobileMenuBtn')) { $('#sidebar').classList.toggle('open'); return; }
+      if (event.target.closest('#wakeBtn')) { window.PetriState.wake(state, Date.now()); if (scene) scene.playAction('wake'); await persistCloudCare(); toast('Mây đã thức dậy', 'Hiệu lực đánh thức sớm trong 30 phút.', 'success'); syncState(); return; }
+      if (event.target.closest('#petHelpBtn')) { showModal('Về nấm men của bạn', '<p><b>Saccharomyces cerevisiae</b> là nấm men đơn bào được dùng trong nghiên cứu và lên men. Trong PetriBio Lab, Mây là nhân vật mô phỏng để người chơi học cách chăm sóc và khám phá sinh học.</p><p>Chỉ số đói và suy yếu được tính theo thời gian hoạt động. Giờ ngủ đã thiết lập được loại khỏi bộ đếm.</p>'); return; }
+      if (event.target.closest('#notificationBtn')) { setPage('settings'); return; }
+      if (event.target.closest('#messageBtn')) { setPage('friends'); return; }
+      if (event.target.closest('#nextQuestionBtn') && quizAnswered) { currentQuestion = chooseQuestion(); quizAnswered = false; renderDynamicPage(); return; }
+      if (event.target.closest('#sendFriendBtn')) { await sendFriendRequest(); return; }
+      if (event.target.closest('#createRoomBtn')) { await createRoom(); return; }
+      if (event.target.closest('#joinRoomBtn')) { await joinRoom(($('#roomCodeField').value || '').trim()); return; }
+      if (event.target.closest('#refreshRoomsBtn')) { await loadPublicRooms(); return; }
+      if (event.target.closest('#sendChatBtn')) { await sendChat(); return; }
+      if (event.target.closest('#leaveRoomBtn')) { await leaveRoom(); return; }
+      if (event.target.closest('#saveSupabaseBtn')) { await connectCloudFromSettings(); return; }
+      if (event.target.closest('#checkSupabaseBtn')) { await checkCloudSDK(); return; }
+      if (event.target.closest('#signInBtn')) { await signInOrUp('signin'); return; }
+      if (event.target.closest('#signUpBtn')) { await signInOrUp('signup'); return; }
+      if (event.target.closest('#signOutBtn')) { if (cloudClient) await cloudClient.auth.signOut(); return; }
+      if (event.target.closest('#sleepToggle')) { window.PetriState.setSleep(state, !state.pet.sleepEnabled, state.pet.sleepStartHour, state.pet.sleepEndHour); renderDynamicPage(); renderState(); return; }
+      if (event.target.closest('#reminderToggle')) {
+        if (!state.pet.remindersEnabled && 'Notification' in window && Notification.permission === 'default') await Notification.requestPermission();
+        state.pet.remindersEnabled = !state.pet.remindersEnabled;
+        window.PetriState.save(state); await persistCloudCare(); renderDynamicPage(); toast('Đã cập nhật nhắc nhở', state.pet.remindersEnabled ? 'Thông báo chỉ hiển thị khi trình duyệt cấp quyền.' : 'Đã tắt nhắc nhở.', 'info'); return;
+      }
+      if (event.target.closest('#soundToggle')) { state.settings.sound = !state.settings.sound; syncState(); renderDynamicPage(); return; }
+      if (event.target.closest('#motionToggle')) { state.settings.reducedMotion = !state.settings.reducedMotion; if (scene) scene.setReducedMotion(state.settings.reducedMotion); syncState(); renderDynamicPage(); return; }
+      if (event.target.closest('#particleToggle')) { state.settings.particles = !state.settings.particles; if (scene) scene.setParticlesEnabled(state.settings.particles); syncState(); renderDynamicPage(); return; }
+      if (event.target.closest('#runnerStartBtn')) { startRunner(); return; }
+      if (event.target.closest('#showTestReportBtn')) { showModal('Phạm vi kiểm thử', '<p><b>Renderer:</b> CSS 3D là đường hiển thị chính. Nhân vật và đĩa Petri được dựng từ các lớp HTML/CSS với perspective, preserve-3d, gradients, shadows và animation; Canvas 2D chỉ vẽ particle.</p><p><b>Gameplay:</b> cooldown, Level, chăm sóc và guest state được giữ nguyên trong module state. Cloud Auth, RPC, Realtime cần cấu hình Supabase riêng và kiểm thử trên project test.</p><p><b>Giới hạn:</b> CSS 3D tạo chiều sâu thị giác, không phải polygonal mesh hoặc mô phỏng soft-body vật lý. Bản này không khởi tạo WebGL và không tải Babylon.js.</p>'); return; }
+      if (event.target.closest('[data-game="runner"]')) { openRunner(); return; }
+      if (event.target.closest('[data-game="hide"]')) { showModal('Trốn tìm · Petri chung', '<p>Trò chơi trốn tìm cần ít nhất hai tài khoản đang kết nối cùng phòng Petri và phiên multiplayer được xác thực ở backend. Không có backend được cấu hình trong bản demo này nên không tạo người chơi giả.</p><div class="cloud-status">Hãy cấu hình Supabase, đăng nhập và vào cùng một phòng để tiếp tục tích hợp phiên chơi.</div>'); return; }
+    });
+    document.addEventListener('change', (event) => {
+      if (event.target.id === 'qualityPreset') {
+        state.settings.quality = event.target.value;
+        if (scene) scene.setQuality(state.settings.quality);
+        syncState();
+        toast('Đã cập nhật đồ họa', `Chế độ: ${event.target.options[event.target.selectedIndex].text}.`, 'success');
+      }
+      if (event.target.id === 'sleepStart' || event.target.id === 'sleepEnd') {
+        const start = Number($('#sleepStart').value); const end = Number($('#sleepEnd').value);
+        window.PetriState.setSleep(state, state.pet.sleepEnabled, start, end); persistCloudCare(); renderState(); toast('Đã lưu lịch ngủ', `${String(start).padStart(2,'0')}:00 – ${String(end).padStart(2,'0')}:00`, 'success');
+      }
+    });
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape') { closeModal(); $('#sidebar').classList.remove('open'); }
+      if (event.key === 'Enter' && event.target.id === 'chatInput') sendChat();
+      if (event.key === 'Enter' && event.target.id === 'roomCodeField') joinRoom(event.target.value.trim());
+    });
+  }
+  function start() {
+    lastSleep = window.PetriState.derive(state, Date.now()).asleep;
+    addEventHandlers();
+    renderState();
+    bootScene();
+    initSupabase();
+    setInterval(renderState, 1000);
+    window.addEventListener('beforeunload', () => { if (scene) scene.dispose(); if (roomChannel && cloudClient) cloudClient.removeChannel(roomChannel); });
+  }
+  window.PetriApp = { start, getState: () => state, getScene: () => scene, getCloudState: () => ({ client: cloudClient, user: cloudUser }) };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start, { once: true });
+  else start();
+})();
+
+</script>
+<script>
+if ('serviceWorker' in navigator && location.protocol !== 'file:') { window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {})); }
+</script>
+</body>
+</html>
